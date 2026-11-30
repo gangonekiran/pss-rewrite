@@ -1,6 +1,6 @@
 # 10 — Database Info: NOPR Form
 
-Where the NOPR Form's data lives, how the API connects to it, the one schema change it needs, and the exact table definition. The table script is [database/stblNoOnePlanForm.sql](database/stblNoOnePlanForm.sql); the change script is [sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql](../../sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql) in the repo's `sql` folder.
+Where the NOPR Form's data lives, how the API connects to it, the one schema change it needs, and the exact table definition. The table script is [database/stblNoOnePlanForm.sql](database/stblNoOnePlanForm.sql); the change script is [sql/001_stblNoOnePlanForm_add_InitialEvalDate.sql](../../sql/001_stblNoOnePlanForm_add_InitialEvalDate.sql) in the repo's `sql` folder.
 
 ---
 
@@ -20,12 +20,12 @@ Where the NOPR Form's data lives, how the API connects to it, the one schema cha
 
 | Item | Value |
 | ---- | ----- |
-| Why | New field **Date of Initial Evaluation** **[Request]**; the team lead decided on a new, optional column **[Decision, 2026-11-18]** |
+| Why | New field **Date of Initial Evaluation** **[Request]**; the team lead decided on a new, optional column **[Decision]** |
 | Column | `[InitialEvalDate] [datetime2](0) NULL`, added at the end of the table. Same type as `stblActiveForm.InitialEvalDate`. It stays nullable: the form and API require it only for reasons 4 and 5 (BR-NOPR-36), and older rows have no value |
 | Description | `MS_Description` = *"Date of Initial Evaluation (optional). Not before Date of Birth; not after StatusDate."* |
-| Script | [sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql](../../sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql) — safe to run more than once; existing rows get NULL; rollback included as a comment |
+| Script | [sql/001_stblNoOnePlanForm_add_InitialEvalDate.sql](../../sql/001_stblNoOnePlanForm_add_InitialEvalDate.sql) — safe to run more than once; existing rows get NULL; rollback included as a comment |
 | Required before | Deploying the NOPR Form. Without the column every save from the screen fails, because the screen always sends `InitialEvalDate` |
-| Applied | Local development copy (2026-11-18), checked with `sys.columns` and `sys.extended_properties`. **Dev server `AHSSQLD03D`: to be run by the DBA** |
+| Applied | Local development copy, checked with `sys.columns` and `sys.extended_properties`. **Dev server `AHSSQLD03D`: to be run by the DBA** |
 | Audit trigger | `dbCDD` has the database DDL trigger `LogSchemaChange`, which logs every schema change to `dbGlobalAdmin`. On a copy without `dbGlobalAdmin` the `ALTER TABLE` fails with *Msg 911 "Database 'dbGlobalAdmin' does not exist"* and is rolled back. On the state servers the trigger logs the change normally. |
 
 Check after running:
@@ -68,7 +68,7 @@ Found in the `dbCDD` schema script.
 | ---- | ------- | --- |
 | FITP extract (stored procedures) | `Get_CIS_FITP_Output`, `Get_FITP_Extract_rpt` | NOPR forms are exits: `FormDate` ends the referral period (BR-NOPR-40, 41) |
 | FITP extract (views) | `sqryFITPExtractExitsB`, `sqryFITPExtractExitsC`, `sqryFITPExtractD`, `sqryFITPExtract` | Same logic, older version |
-| Report | `Get_NOPR_Forms_rpt` | NOPR Forms report by `FormDate` range (BR-NOPR-42); doesn't return `InitialEvalDate` yet |
+| Report | `Get_NOPR_Forms_rpt` | NOPR Forms report by `FormDate` range (BR-NOPR-42); returns `InitialEvalDate` once [sql/002_Get_NOPR_Forms_rpt_add_InitialEvalDate.sql](../../sql/002_Get_NOPR_Forms_rpt_add_InitialEvalDate.sql) is deployed |
 | Client status | `GetClientFormStats_rpt` | Latest NOPR form's `StatusDate`; "No One Plan Resulting" status (BR-NOPR-46) |
 | Form list and loop errors | `sqryFormListA`, `sqryFormListTemp`, `sqryFormListComplete`, `sqryFormList`, `sqryLoopErrors` | `N` + `ID`, `StatusDate` as NOPR; loop error when the previous key form isn't a Referral (BR-NOPR-43, 44) |
 | Key forms | `sqryKeyFormsCombined`, `sqryKeyFormsMaxType`, `GetIndicator3_rpt` | Most recent key form per child |
@@ -100,6 +100,6 @@ GO
 
 | Source | Used for | Notes |
 | ------ | -------- | ----- |
-| `dbCDD` schema script (2026-09-09) | Table, defaults, FK, column descriptions, every view and procedure that reads the table | Basis of [database/stblNoOnePlanForm.sql](database/stblNoOnePlanForm.sql) |
-| Local `dbCDD` database (2026-11-18) | Column count before and after the change, the new column and its description | Checked with `sys.columns` and `sys.extended_properties` |
+| `dbCDD` schema script | Table, defaults, FK, column descriptions, every view and procedure that reads the table | Basis of [database/stblNoOnePlanForm.sql](database/stblNoOnePlanForm.sql) |
+| Local `dbCDD` database | Column count before and after the change, the new column and its description | Checked with `sys.columns` and `sys.extended_properties` |
 | NOPR change requests and the team lead's answers | New column, removed fields, reasons, date rules | — |

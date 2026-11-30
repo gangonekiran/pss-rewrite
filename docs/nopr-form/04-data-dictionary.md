@@ -1,6 +1,6 @@
 # 04 — Data Dictionary: NOPR Form
 
-Source: the local `dbCDD` database (2026-11-18) and the full schema script: columns, defaults, keys, column descriptions (`MS_Description`) and the views and procedures that read the table. Unlike most form tables, `stblNoOnePlanForm` **has** column descriptions; they are quoted below.
+Source: the local `dbCDD` database and the full schema script: columns, defaults, keys, column descriptions (`MS_Description`) and the views and procedures that read the table. Unlike most form tables, `stblNoOnePlanForm` **has** column descriptions; they are quoted below.
 
 **Used** says how the new NOPR Form uses the column: ✅ written from the screen · ⚙ set by the backend · 👁 read only · ⛔ not written (value kept) · DB set by a column default · 🆕 added for this form.
 

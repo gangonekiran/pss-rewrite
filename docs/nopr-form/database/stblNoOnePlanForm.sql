@@ -1,9 +1,9 @@
 /*
   dbCDD.dbo.stblNoOnePlanForm — table definition as used by the NOPR Form.
 
-  Scripted from the dbCDD schema (2026-09-09 script) and checked against the local database
-  (2026-11-18). The last column, InitialEvalDate, is new: it is added by
-  sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql (repo root), which is the
+  Scripted from the dbCDD schema script and checked against the local database.
+  The last column, InitialEvalDate, is new: it is added by
+  sql/001_stblNoOnePlanForm_add_InitialEvalDate.sql (repo root), which is the
   script to run on an existing database.
   This file is for reference; do not run it on a database that already has the table.
 */
@@ -31,7 +31,7 @@ CREATE TABLE [dbo].[stblNoOnePlanForm](
 	[InsertUser] [varchar](50) NOT NULL,
 	[LastUpdateDate] [datetime] NOT NULL,
 	[LastUpdateUser] [varchar](50) NOT NULL,
-	[InitialEvalDate] [datetime2](0) NULL,   -- new (sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql)
+	[InitialEvalDate] [datetime2](0) NULL,   -- new (sql/001_stblNoOnePlanForm_add_InitialEvalDate.sql)
  CONSTRAINT [stblNoOnePlanForm$PrimaryKey] PRIMARY KEY CLUSTERED
 (
 	[ID] ASC

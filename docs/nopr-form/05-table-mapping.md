@@ -65,4 +65,4 @@ A **new** form starts with `Region` = defaults (latest Active → latest Referra
 | `MonthReporting`, `Screening`, `ReferredBack` | — | ✅ | — | — | — | — |
 | `RefStatus` | — | ✅ code | — | — | — | — |
 | `StatusDate` | — | ✅ | ✅ NOPR column | — | ✅ NOPR date | — |
-| `InitialEvalDate` 🆕 | — | ❌ not yet (NOPR-GAP-09) | — | — | — | — |
+| `InitialEvalDate` 🆕 | — | ⏳ script ready, last column (NOPR-GAP-09) | — | — | — | — |

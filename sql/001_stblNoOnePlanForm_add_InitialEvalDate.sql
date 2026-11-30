@@ -3,8 +3,8 @@
 
   Requested change: the NOPR form needs a "Date of Initial Evaluation" field. Until now the
   date has been typed into the client's Notes because the form had no place for it.
-  Decision (team lead, 2026-11-18): add a nullable column. The form and API require the
-  date when RefStatus is 4 or 5 (requested 2026-11-20); the column stays nullable because
+  Decision (team lead): add a nullable column. The form and API require the
+  date when RefStatus is 4 or 5 (requested by the Data and Reporting Coordinator); the column stays nullable because
   the other reasons and existing rows have no value.
 
   Safe to run more than once. Existing rows get NULL; no data is changed.
