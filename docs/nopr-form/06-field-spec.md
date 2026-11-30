@@ -2,7 +2,7 @@
 
 Every field on the NOPR Form screen. "Current" columns describe the form as built; **Recommended** lists changes suggested by this review (not implemented).
 
-Edit: R = read only, E = editable. Req: Y = always, N = optional.
+Edit: R = read only, E = editable. Req: Y = always, N = optional, C = conditional (see the field).
 
 ---
 
@@ -30,11 +30,11 @@ Edit: R = read only, E = editable. Req: Y = always, N = optional.
 | # | Label | Control | Data type | Req | Default (new) | DB column | Validation & message | Recommended |
 | - | ----- | ------- | --------- | --- | ------------- | --------- | -------------------- | ----------- |
 | S1 | Reason | 7 option cards (radio), 2 columns | int (8, 1–6; 7 on older forms) | Y | none chosen | `RefStatus` | *"Select the reason a plan was not created."* | Add a lookup table / update the column description for code 8 (NOPR-GAP-10) |
-| S2 | Date of Initial Evaluation | Date picker (min = DOB, max = S3) | date | N | empty | `InitialEvalDate` 🆕 | Real date: *"Enter a valid date."* Not before DOB: *"Date of Initial Evaluation cannot be before Date of Birth."* Not after S3: *"Cannot be after the date the status was determined."* | — |
+| S2 | Date of Initial Evaluation | Date picker (min = DOB, max = S3) | date | C — Y when S1 is 4 or 5, else N | empty | `InitialEvalDate` 🆕 | Required for reasons 4 and 5: *"Date of Initial Evaluation is required for this reason."* Real date: *"Enter a valid date."* Not before DOB: *"Date of Initial Evaluation cannot be before Date of Birth."* Not after S3: *"Cannot be after the date the status was determined."* | — |
 | S3 | Date above status was determined | Date picker (min = most recent referral date, else DOB) | date | Y | empty | `StatusDate` (+ `FormDate`) | Required: *"Date above status was determined is required."* Real date. Not before DOB: *"… cannot be before Date of Birth."* Not before the most recent referral: *"Cannot be before the most recent referral date (MM/DD/YYYY)."* | Reject future dates (NOPR-GAP-06) |
-| S4 | *(note)* The date above status was determined is used by HP Enterprises (FITP) to turn off the Early Intervention voucher. | Text | — | — | — | — | — | — |
+| S4 | *(note, directly under S3)* The date above status was determined is used by HP Enterprises (FITP) to turn off the Early Intervention voucher. | Text | — | — | — | — | — | — |
 
-Hints under the dates (shown when there is no error): S2 *"Optional. Cannot be after the date the status was determined."*; S3 *"Cannot be before the most recent referral date (MM/DD/YYYY)."* (only when the child has a referral).
+Hints under the dates (shown when there is no error): S2 *"Required for this reason. Cannot be after the date the status was determined."* for reasons 4 and 5, otherwise *"Optional. Cannot be after the date the status was determined."*; S3 *"Cannot be before the most recent referral date (MM/DD/YYYY)."* (only when the child has a referral).
 
 Reason labels (S1), in display order:
 

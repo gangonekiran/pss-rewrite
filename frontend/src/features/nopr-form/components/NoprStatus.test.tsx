@@ -141,6 +141,18 @@ test('shows the heading, the description and the FITP note', async () => {
     .toBeVisible();
 });
 
+test('the FITP note sits under the status date and describes it', async () => {
+  const { screen } = await renderInForm();
+
+  const status = screen.getByLabelText(field(STATUS)).element() as HTMLInputElement;
+  const note = screen.getByText(/used by HP Enterprises \(FITP\)/).element();
+
+  // Same block as the status date field, not a separate paragraph at the end of the section.
+  expect(status.closest('div.space-y-1\\.5')?.parentElement?.contains(note)).toBe(true);
+  expect(status.getAttribute('aria-describedby')).toBe(note.id);
+  expect(note.id).not.toBe('');
+});
+
 test('lists the reasons in the order given, without the retired reason', async () => {
   const { screen } = await renderInForm();
 
@@ -231,6 +243,42 @@ test('shows the optional hint under the initial evaluation date', async () => {
   await expect
     .element(screen.getByText('Optional. Cannot be after the date the status was determined.'))
     .toBeVisible();
+});
+
+test('the initial evaluation date is required for Evaluated - Not Eligible', async () => {
+  const { screen } = await renderInForm({}, { values: { RefStatus: '4' } });
+
+  const evaluation = screen.getByLabelText(field(EVAL)).element() as HTMLInputElement;
+  expect(evaluation.labels?.[0]?.textContent).toContain('*');
+  await expect
+    .element(
+      screen.getByText(
+        'Required for this reason. Cannot be after the date the status was determined.',
+      ),
+    )
+    .toBeVisible();
+});
+
+test('the initial evaluation date is required for Eligible - Services Declined by Family', async () => {
+  const { screen } = await renderInForm({}, { values: { RefStatus: '5' } });
+
+  const evaluation = screen.getByLabelText(field(EVAL)).element() as HTMLInputElement;
+  expect(evaluation.labels?.[0]?.textContent).toContain('*');
+  await expect.element(screen.getByText(/^Required for this reason\./)).toBeVisible();
+});
+
+test('the required mark follows the chosen reason', async () => {
+  const { screen } = await renderInForm();
+  const evalLabel = () =>
+    (screen.getByLabelText(field(EVAL)).element() as HTMLInputElement).labels?.[0]?.textContent;
+
+  await check(screen.getByRole('radio', { name: 'Evaluated - Not Eligible' }));
+  await expect.element(screen.getByText(/^Required for this reason\./)).toBeVisible();
+  expect(evalLabel()).toContain('*');
+
+  await check(screen.getByRole('radio', { name: 'Moved or Lost Contact' }));
+  await expect.element(screen.getByText(/^Optional\./)).toBeVisible();
+  expect(evalLabel()).not.toContain('*');
 });
 
 test('shows the current values', async () => {

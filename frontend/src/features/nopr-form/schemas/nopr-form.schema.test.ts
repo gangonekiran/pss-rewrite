@@ -8,7 +8,7 @@ const REFERRAL = '2026-01-05';
 
 const valid: NoprFormValues = {
   Region: 3,
-  RefStatus: '4',
+  RefStatus: '8',
   InitialEvalDate: '2026-01-20',
   StatusDate: '2026-02-02',
 };
@@ -25,7 +25,7 @@ describe('createNoprFormSchema', () => {
     expect(errors(valid)).toEqual({});
   });
 
-  it('accepts a form without a Date of Initial Evaluation', () => {
+  it('accepts a form without a Date of Initial Evaluation when the reason does not need one', () => {
     expect(errors({ ...valid, InitialEvalDate: '' })).toEqual({});
   });
 
@@ -84,6 +84,29 @@ describe('createNoprFormSchema', () => {
   it('only reports the missing status date when Date of Initial Evaluation is set', () => {
     expect(errors({ ...valid, StatusDate: '' })).toEqual({
       StatusDate: 'Date above status was determined is required.',
+    });
+  });
+
+  it.each(['4', '5'])('requires the Date of Initial Evaluation for reason %s', (reason) => {
+    expect(errors({ ...valid, RefStatus: reason, InitialEvalDate: '' })).toEqual({
+      InitialEvalDate: 'Date of Initial Evaluation is required for this reason.',
+    });
+  });
+
+  it.each(['8', '1', '2', '3', '6', '7'])(
+    'does not require the Date of Initial Evaluation for reason %s',
+    (reason) => {
+      expect(errors({ ...valid, RefStatus: reason, InitialEvalDate: '' })).toEqual({});
+    },
+  );
+
+  it('accepts reason 4 with a Date of Initial Evaluation', () => {
+    expect(errors({ ...valid, RefStatus: '4' })).toEqual({});
+  });
+
+  it('reports only "Enter a valid date." for an invalid date on reason 4', () => {
+    expect(errors({ ...valid, RefStatus: '4', InitialEvalDate: '2026-02-30' })).toEqual({
+      InitialEvalDate: 'Enter a valid date.',
     });
   });
 });

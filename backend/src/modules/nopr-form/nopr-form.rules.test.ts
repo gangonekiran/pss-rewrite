@@ -111,8 +111,32 @@ describe('validateRecord', () => {
     expect(() => validateRecord(valid, DOB, REFERRAL)).not.toThrow();
   });
 
-  it('accepts a form without a Date of Initial Evaluation', () => {
-    expect(() => validateRecord({ ...valid, InitialEvalDate: null }, DOB, REFERRAL)).not.toThrow();
+  it.each([8, 1, 2, 3, 6])(
+    'accepts a form without a Date of Initial Evaluation for reason %j',
+    (refStatus) => {
+      expect(() =>
+        validateRecord({ ...valid, RefStatus: refStatus, InitialEvalDate: null }, DOB, REFERRAL),
+      ).not.toThrow();
+    },
+  );
+
+  it.each([
+    [4, 'Evaluated - Not Eligible'],
+    [5, 'Eligible - Services Declined by Family'],
+  ])('requires a Date of Initial Evaluation for reason %j', (refStatus, label) => {
+    expect(() =>
+      validateRecord({ ...valid, RefStatus: refStatus, InitialEvalDate: null }, DOB, REFERRAL),
+    ).toThrow(`Date of Initial Evaluation is required when the reason is "${label}"`);
+  });
+
+  it('accepts reason 4 or 5 when the Date of Initial Evaluation is given', () => {
+    expect(() => validateRecord({ ...valid, RefStatus: 5 }, DOB, REFERRAL)).not.toThrow();
+  });
+
+  it('applies the rule to an older form with reason 7 left unchanged (not required)', () => {
+    expect(() =>
+      validateRecord({ ...valid, RefStatus: 7, InitialEvalDate: null }, DOB, REFERRAL),
+    ).not.toThrow();
   });
 
   it('works without a date of birth or a referral', () => {
@@ -120,7 +144,13 @@ describe('validateRecord', () => {
   });
 
   it('accepts a status date on the referral date', () => {
-    expect(() => validateRecord({ ...valid, StatusDate: REFERRAL, InitialEvalDate: null }, DOB, REFERRAL)).not.toThrow();
+    expect(() =>
+      validateRecord(
+        { ...valid, StatusDate: REFERRAL, InitialEvalDate: null, RefStatus: 8 },
+        DOB,
+        REFERRAL,
+      ),
+    ).not.toThrow();
   });
 
   it('accepts Date of Initial Evaluation on the status date', () => {

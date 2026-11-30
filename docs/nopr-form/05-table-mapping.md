@@ -24,7 +24,7 @@ C = create, R = read, U = update, D = delete. The region dropdown reads `stblRep
 | ------ | ---------- | ----------- | ------ | --------- | --------- |
 | Region | `Region` | `Region` | `Region` | number; 0 is rejected | always (required) |
 | Reason | `RefStatus` `'1'`–`'8'` | `RefStatus` | `RefStatus` | string → number; `''` → NULL (rejected) | always (required) |
-| Date of Initial Evaluation | `InitialEvalDate` | `InitialEvalDate` | `InitialEvalDate` 🆕 | `YYYY-MM-DD`; blank → NULL | always (optional) |
+| Date of Initial Evaluation | `InitialEvalDate` | `InitialEvalDate` | `InitialEvalDate` 🆕 | `YYYY-MM-DD`; blank → NULL | always (required for reasons 4, 5) |
 | Date above status was determined | `StatusDate` | `StatusDate` | `StatusDate` | `YYYY-MM-DD`; blank → NULL (rejected) | always (required) |
 | *(none)* | — | — | `FormDate` | = `StatusDate` | whenever `StatusDate` is sent |
 | *(none)* | — | — | `ChildID` | from the URL | insert only |

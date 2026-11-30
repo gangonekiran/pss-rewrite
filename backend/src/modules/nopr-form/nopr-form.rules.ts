@@ -1,4 +1,10 @@
-import { COLUMNS, REF_STATUS, RETIRED_REF_STATUS, type WritableColumn } from "./nopr-form.config.js";
+import {
+  COLUMNS,
+  INITIAL_EVAL_REQUIRED_REF_STATUS,
+  REF_STATUS,
+  RETIRED_REF_STATUS,
+  type WritableColumn,
+} from "./nopr-form.config.js";
 import type { NoprFormRecord } from "./nopr-form.types.js";
 import { error, parseDate, parseInt32, toIsoDate } from "../../utils/form-values.js";
 
@@ -72,6 +78,10 @@ export function validateRecord(
     error(
       `Date above status was determined cannot be before the most recent referral date (${m}/${d}/${y})`,
     );
+  }
+
+  if (!evalDate && INITIAL_EVAL_REQUIRED_REF_STATUS.includes(record.RefStatus as number)) {
+    error(`Date of Initial Evaluation is required when the reason is "${label(record.RefStatus)}"`);
   }
 
   if (dob && evalDate && evalDate < dob) {

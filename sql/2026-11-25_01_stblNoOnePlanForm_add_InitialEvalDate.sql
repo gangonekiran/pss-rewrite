@@ -3,9 +3,13 @@
 
   Requested change: the NOPR form needs a "Date of Initial Evaluation" field. Until now the
   date has been typed into the client's Notes because the form had no place for it.
-  Decision (team lead, 2026-11-18): add a column; the date is optional.
+  Decision (team lead, 2026-11-18): add a nullable column. The form and API require the
+  date when RefStatus is 4 or 5 (requested 2026-11-20); the column stays nullable because
+  the other reasons and existing rows have no value.
 
   Safe to run more than once. Existing rows get NULL; no data is changed.
+  Adding a nullable column is a metadata-only change, so it is safe on a table with data.
+  Needs ALTER permission on the table (and on the database DDL trigger, if one is in place).
 */
 USE [dbCDD]
 GO
@@ -25,7 +29,7 @@ IF NOT EXISTS (
 BEGIN
     EXEC sys.sp_addextendedproperty
         @name = N'MS_Description',
-        @value = N'Date of Initial Evaluation (optional). Not before Date of Birth; not after StatusDate.',
+        @value = N'Date of Initial Evaluation. Required by the NOPR form when RefStatus is 4 or 5. Not before Date of Birth; not after StatusDate.',
         @level0type = N'SCHEMA', @level0name = N'dbo',
         @level1type = N'TABLE',  @level1name = N'stblNoOnePlanForm',
         @level2type = N'COLUMN', @level2name = N'InitialEvalDate';

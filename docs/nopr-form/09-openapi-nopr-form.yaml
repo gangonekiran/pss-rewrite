@@ -23,7 +23,8 @@ info:
       retired: accepted only on a form that already has it.
     - `StatusDate` can't be before the child's DOB or the most recent referral date (latest
       `ReferralDate` or `ReReferralDate` on the child's Referral forms). `InitialEvalDate`
-      (new column) is optional, not before the DOB and not after `StatusDate`.
+      (new column) is required when `RefStatus` is 4 or 5 and optional otherwise; not before
+      the DOB and not after `StatusDate`.
     - Every error returns HTTP **500** `{ "success": false, "message": "..." }`, including the
       400/404 conditions listed per operation.
   contact:
@@ -120,7 +121,8 @@ paths:
       operationId: createNoprForm
       summary: Create a NOPR form
       description: |
-        Requires `Region`, `RefStatus` (not 7) and `StatusDate`. `InitialEvalDate` is optional.
+        Requires `Region`, `RefStatus` (not 7) and `StatusDate`. `InitialEvalDate` is required for
+        `RefStatus` 4 and 5, optional otherwise.
         Steps: parse the body → reject the retired reason → `FormDate = StatusDate` → validate
         against the client's DOB and most recent referral date → insert with
         `FormType = 'No One Plan'` → read the row back.
@@ -308,6 +310,7 @@ components:
         `Date above status was determined is required`,
         `Date above status was determined cannot be before Date of Birth`,
         `Date above status was determined cannot be before the most recent referral date (MM/DD/YYYY)`,
+        `Date of Initial Evaluation is required when the reason is "{reason}"`,
         `Date of Initial Evaluation cannot be before Date of Birth`,
         `Date of Initial Evaluation cannot be after the date the status was determined`.
       content:
@@ -389,7 +392,7 @@ components:
           type: integer
           enum: [8, 1, 2, 3, 4, 5, 6, 7]
           description: "Reason no plan resulted. Required. 8 = Initial Contact Not Made (new); 7 = Turned 3 during evaluation process (retired: only on forms that already have it)"
-        InitialEvalDate: { type: string, format: date, nullable: true, description: "Date of Initial Evaluation (new column). Optional; not before DOB; not after StatusDate" }
+        InitialEvalDate: { type: string, format: date, nullable: true, description: "Date of Initial Evaluation (new column). Required when RefStatus is 4 or 5, optional otherwise; not before DOB; not after StatusDate" }
         StatusDate: { type: string, format: date, description: "Date above status was determined. Required; not before DOB or the most recent referral date. Also saved as FormDate" }
 
     NoprForm:

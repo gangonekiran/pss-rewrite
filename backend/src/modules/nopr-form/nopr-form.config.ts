@@ -60,3 +60,9 @@ export const REF_STATUS = [
 export const RETIRED_REF_STATUS = [
   { code: 7, label: "Turned 3 during evaluation process" },
 ] as const;
+
+/**
+ * Reasons that need a Date of Initial Evaluation: an evaluation took place.
+ * Requested by the Data and Reporting Coordinator (2026-11-20) for reporting.
+ */
+export const INITIAL_EVAL_REQUIRED_REF_STATUS: readonly number[] = [4, 5];

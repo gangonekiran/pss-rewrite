@@ -57,3 +57,12 @@ export const DEFAULT_NOPR_FORM_VALUES: NoprFormValues = {
   InitialEvalDate: '',
   StatusDate: '',
 };
+
+/**
+ * Reasons that need a Date of Initial Evaluation (an evaluation took place):
+ * 4 Evaluated - Not Eligible, 5 Eligible - Services Declined by Family. Same list as the API.
+ */
+export const INITIAL_EVAL_REQUIRED_REASONS: readonly string[] = ['4', '5'];
+
+export const isInitialEvalRequired = (refStatus: string) =>
+  INITIAL_EVAL_REQUIRED_REASONS.includes(refStatus);

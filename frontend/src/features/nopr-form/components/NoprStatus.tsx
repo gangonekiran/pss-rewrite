@@ -2,7 +2,11 @@ import { useId } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 import { Field, FieldGroup, inputClass, optionClass, radioClass, Section } from '../../common-info';
-import type { NoprFormOptions, NoprFormValues } from '../../../types/nopr-form';
+import {
+  isInitialEvalRequired,
+  type NoprFormOptions,
+  type NoprFormValues,
+} from '../../../types/nopr-form';
 import { formatDate, toDateInput } from '../../../utils/date';
 
 interface Props {
@@ -26,7 +30,8 @@ export default function NoprStatus({
   } = useFormContext<NoprFormValues>();
   const id = useId();
 
-  const statusDate = useWatch({ control, name: 'StatusDate' });
+  const [statusDate, refStatus] = useWatch({ control, name: ['StatusDate', 'RefStatus'] });
+  const evalRequired = isInitialEvalRequired(refStatus);
   const dobDate = toDateInput(dob) || undefined;
   const referral = toDateInput(mostRecentReferralDate);
 
@@ -62,6 +67,7 @@ export default function NoprStatus({
         <Field
           id={`${id}-eval`}
           label="Date of Initial Evaluation"
+          required={evalRequired}
           error={errors.InitialEvalDate?.message}
         >
           <input
@@ -74,36 +80,40 @@ export default function NoprStatus({
           />
           {!errors.InitialEvalDate && (
             <p className="text-xs text-gray-500">
-              Optional. Cannot be after the date the status was determined.
+              {evalRequired ? 'Required for this reason.' : 'Optional.'} Cannot be after the date
+              the status was determined.
             </p>
           )}
         </Field>
 
-        <Field
-          id={`${id}-status`}
-          label="Date above status was determined"
-          required
-          error={errors.StatusDate?.message}
-        >
-          <input
+        {/* The FITP note sits right under the status date it describes. */}
+        <div className="space-y-1.5">
+          <Field
             id={`${id}-status`}
-            type="date"
-            min={referral || dobDate}
-            {...register('StatusDate')}
-            className={inputClass}
-          />
-          {!errors.StatusDate && referral && (
-            <p className="text-xs text-gray-500">
-              Cannot be before the most recent referral date ({formatDate(referral)}).
-            </p>
-          )}
-        </Field>
+            label="Date above status was determined"
+            required
+            error={errors.StatusDate?.message}
+          >
+            <input
+              id={`${id}-status`}
+              type="date"
+              min={referral || dobDate}
+              aria-describedby={`${id}-status-note`}
+              {...register('StatusDate')}
+              className={inputClass}
+            />
+            {!errors.StatusDate && referral && (
+              <p className="text-xs text-gray-500">
+                Cannot be before the most recent referral date ({formatDate(referral)}).
+              </p>
+            )}
+          </Field>
+          <p id={`${id}-status-note`} className="text-xs text-gray-500">
+            The date above status was determined is used by HP Enterprises (FITP) to turn off the
+            Early Intervention voucher.
+          </p>
+        </div>
       </div>
-
-      <p className="mt-5 text-xs text-gray-500">
-        The date above status was determined is used by HP Enterprises (FITP) to turn off the Early
-        Intervention voucher.
-      </p>
     </Section>
   );
 }

@@ -1,6 +1,6 @@
 # 10 — Database Info: NOPR Form
 
-Where the NOPR Form's data lives, how the API connects to it, the one schema change it needs, and the exact table definition. The table script is [database/stblNoOnePlanForm.sql](database/stblNoOnePlanForm.sql); the change script is [database/add-InitialEvalDate.sql](database/add-InitialEvalDate.sql).
+Where the NOPR Form's data lives, how the API connects to it, the one schema change it needs, and the exact table definition. The table script is [database/stblNoOnePlanForm.sql](database/stblNoOnePlanForm.sql); the change script is [sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql](../../sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql) in the repo's `sql` folder.
 
 ---
 
@@ -21,9 +21,9 @@ Where the NOPR Form's data lives, how the API connects to it, the one schema cha
 | Item | Value |
 | ---- | ----- |
 | Why | New field **Date of Initial Evaluation** **[Request]**; the team lead decided on a new, optional column **[Decision, 2026-11-18]** |
-| Column | `[InitialEvalDate] [datetime2](0) NULL`, added at the end of the table. Same type as `stblActiveForm.InitialEvalDate` |
+| Column | `[InitialEvalDate] [datetime2](0) NULL`, added at the end of the table. Same type as `stblActiveForm.InitialEvalDate`. It stays nullable: the form and API require it only for reasons 4 and 5 (BR-NOPR-36), and older rows have no value |
 | Description | `MS_Description` = *"Date of Initial Evaluation (optional). Not before Date of Birth; not after StatusDate."* |
-| Script | [database/add-InitialEvalDate.sql](database/add-InitialEvalDate.sql) — safe to run more than once; existing rows get NULL; rollback included as a comment |
+| Script | [sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql](../../sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql) — safe to run more than once; existing rows get NULL; rollback included as a comment |
 | Required before | Deploying the NOPR Form. Without the column every save from the screen fails, because the screen always sends `InitialEvalDate` |
 | Applied | Local development copy (2026-11-18), checked with `sys.columns` and `sys.extended_properties`. **Dev server `AHSSQLD03D`: to be run by the DBA** |
 | Audit trigger | `dbCDD` has the database DDL trigger `LogSchemaChange`, which logs every schema change to `dbGlobalAdmin`. On a copy without `dbGlobalAdmin` the `ALTER TABLE` fails with *Msg 911 "Database 'dbGlobalAdmin' does not exist"* and is rolled back. On the state servers the trigger logs the change normally. |

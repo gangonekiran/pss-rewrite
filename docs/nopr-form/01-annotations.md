@@ -58,7 +58,7 @@ Request flow for a save: the page checks the form with the zod schema → `value
 | L18 `normalizePayload` | Keeps only `COLUMNS` keys (so `FormDate`, `FormType` and the legacy columns are dropped); parses dates (`YYYY-MM-DD`, real calendar day) and whole numbers with the shared [utils/form-values.ts](../../backend/src/utils/form-values.ts); rejects an unknown `RefStatus` |
 | L38 `checkRetiredReason(p, saved)` | Rejects reason 7 unless the saved form already has it (BR-NOPR-32) |
 | L46 `applyFormDate` | `FormDate = StatusDate` whenever the body has a status date (BR-NOPR-11) |
-| L51 `validateRecord(record, dob, referral)` | Region, reason and status date required; status date vs DOB and the most recent referral; initial evaluation vs DOB and the status date (BR-NOPR-20, 30, 33–36). The referral date in the message is `MM/DD/YYYY` |
+| L51 `validateRecord(record, dob, referral)` | Region, reason and status date required; status date vs DOB and the most recent referral; initial evaluation required for reasons 4 and 5 (`INITIAL_EVAL_REQUIRED_REF_STATUS`), and vs DOB and the status date (BR-NOPR-20, 30, 33–36). The referral date in the message is `MM/DD/YYYY` |
 
 ### 2.3 [nopr-form.service.ts](../../backend/src/modules/nopr-form/nopr-form.service.ts)
 
@@ -117,7 +117,7 @@ Dates are bound as `nvarchar(10)` `YYYY-MM-DD`: the legacy "SQL Server" ODBC dri
 | Component | Notes |
 | --------- | ----- |
 | `GeneralInformation` (L12) | `RegionSelect` with `valueAsNumber`; placeholder value `0` (= not chosen) |
-| `NoprStatus` (L16) | Option cards for `refStatus`, plus the retired reason only when it equals the saved one; Date of Initial Evaluation `min` = DOB, `max` = status date; status date `min` = referral date or DOB; hints and the FITP note |
+| `NoprStatus` (L16) | Option cards for `refStatus`, plus the retired reason only when it equals the saved one; Date of Initial Evaluation `min` = DOB, `max` = status date, required mark and hint for reasons 4 and 5 (`isInitialEvalRequired`); status date `min` = referral date or DOB; hints and the FITP note |
 
 Shared pieces from `common-info`: `Field`, `FieldGroup`, `Section`, `RegionSelect`, `inputClass`, `radioClass`, `optionClass`, `ClientInformation`. From [utils/date.ts](../../frontend/src/utils/date.ts): `toDateInput`, `formatDate` and `isCalendarDate` (L21, added for this form).
 

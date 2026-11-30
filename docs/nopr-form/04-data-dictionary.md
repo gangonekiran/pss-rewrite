@@ -34,7 +34,7 @@ PK `ID` (clustered, `stblNoOnePlanForm$PrimaryKey`). FK `ChildID` → `stblPeopl
 | 8 | `Screening` | `int` | N | — | — | DB: *"1=Early Intervention, 2=Early Childhood & Family Mental Health, 3=Family Support, 4=Nursing"* (legacy **Periodic Screening**). Removed **[Request]** | ⛔ |
 | 9 | `ReferredBack` | `bit` | N | `0` | — | Legacy **Referred back to CIS Intake Team**. Removed **[Request]** | ⛔ |
 | 10 | `StatusDate` | `datetime2(0)` | N | — | — | DB: *"Date above status was determined"*. Not before DOB or the most recent referral date | ✅ required |
-| 16 | `InitialEvalDate` | `datetime2(0)` | N | — | — | DB: *"Date of Initial Evaluation (optional). Not before Date of Birth; not after StatusDate."* Same type as `stblActiveForm.InitialEvalDate` | 🆕 ✅ optional |
+| 16 | `InitialEvalDate` | `datetime2(0)` | N | — | — | DB: *"Date of Initial Evaluation (optional). Not before Date of Birth; not after StatusDate."* Same type as `stblActiveForm.InitialEvalDate`. The column stays nullable; the form and API require it when `RefStatus` is 4 or 5 (BR-NOPR-36) | 🆕 ✅ required for reasons 4, 5 |
 
 ### 1.4 Audit
 

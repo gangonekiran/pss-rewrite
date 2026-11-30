@@ -43,9 +43,9 @@ Removed from the legacy screen: Month Reporting **[Request]** (column kept, BR-N
 | # | Element | Type | Behaviour | Data | Rules |
 | - | ------- | ---- | --------- | ---- | ----- |
 | 5 | Reason * | 7 option cards (radio) | One choice. **Initial Contact Not Made** (new) is first. The chosen card turns green. The retired reason *"Turned 3 during evaluation process (no longer used)"* is listed only on a form that already has it (Figure 3). | `RefStatus` | BR-NOPR-30 – 32 |
-| 6 | Date of Initial Evaluation | Date | **New**, optional. Picker runs from the DOB to the status date. Hint: *"Optional. Cannot be after the date the status was determined."* | `InitialEvalDate` | BR-NOPR-36 |
+| 6 | Date of Initial Evaluation | Date | **New**. Required (`*`) when the reason is 4 *Evaluated - Not Eligible* or 5 *Eligible - Services Declined by Family*; optional otherwise. Picker runs from the DOB to the status date. Hint: *"Required for this reason."* or *"Optional."*, then *"Cannot be after the date the status was determined."* | `InitialEvalDate` | BR-NOPR-36 |
 | 7 | Date above status was determined * | Date | Required. Picker starts at the most recent referral date (or the DOB). Hint: *"Cannot be before the most recent referral date (MM/DD/YYYY)."* Also saved as `FormDate`. | `StatusDate`, `FormDate` | BR-NOPR-11, 33 – 35 |
-| 8 | FITP note | Text | *"The date above status was determined is used by HP Enterprises (FITP) to turn off the Early Intervention voucher."* | — | BR-NOPR-39, 40 |
+| 8 | FITP note | Text | Shown directly under the status date (below its hint or error) and linked to it for screen readers: *"The date above status was determined is used by HP Enterprises (FITP) to turn off the Early Intervention voucher."* | — | BR-NOPR-39, 40 |
 
 Removed from the legacy screen: Periodic Screening and Referred back to CIS Intake Team **[Request]**; reason 7 for new forms **[Request]** (columns kept, BR-NOPR-38).
 
@@ -66,6 +66,7 @@ Removed from the legacy screen: Periodic Screening and Referred back to CIS Inta
 | Enter a valid date. | A date that isn't a real calendar date |
 | Date above status was determined cannot be before Date of Birth. | Status date before DOB |
 | Cannot be before the most recent referral date (MM/DD/YYYY). | Status date before the most recent referral |
+| Date of Initial Evaluation is required for this reason. | Reason 4 or 5 chosen and no initial evaluation date |
 | Date of Initial Evaluation cannot be before Date of Birth. | Initial evaluation before DOB |
 | Cannot be after the date the status was determined. | Initial evaluation after the status date |
 | Please fix the highlighted fields. | Save with any error above |

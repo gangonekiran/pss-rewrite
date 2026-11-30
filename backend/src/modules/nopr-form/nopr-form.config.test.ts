@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ACTIVE_FORM_TABLE,
   COLUMNS,
+  INITIAL_EVAL_REQUIRED_REF_STATUS,
   NOPR_FORM_TABLE,
   NOPR_FORM_TYPE,
   REF_STATUS,
@@ -85,5 +86,15 @@ describe('NOPR Form config - reasons', () => {
     expect(new Set(all.map((o) => o.code)).size).toBe(all.length);
     expect(new Set(all.map((o) => o.label)).size).toBe(all.length);
     expect(all.map((o) => o.code).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+});
+
+describe('NOPR Form config - Date of Initial Evaluation', () => {
+  it('is required only for Evaluated - Not Eligible (4) and Eligible - Services Declined by Family (5)', () => {
+    expect(INITIAL_EVAL_REQUIRED_REF_STATUS).toEqual([4, 5]);
+    const labels = REF_STATUS.filter((o) => INITIAL_EVAL_REQUIRED_REF_STATUS.includes(o.code)).map(
+      (o) => o.label,
+    );
+    expect(labels).toEqual(['Evaluated - Not Eligible', 'Eligible - Services Declined by Family']);
   });
 });

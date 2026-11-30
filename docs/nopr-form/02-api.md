@@ -39,6 +39,7 @@ Frontend client: [nopr-form.service.ts](../../frontend/src/services/nopr-form.se
 | `Date above status was determined is required` | 400 | No `StatusDate` |
 | `Date above status was determined cannot be before Date of Birth` | 400 | `StatusDate < DOB` |
 | `Date above status was determined cannot be before the most recent referral date (MM/DD/YYYY)` | 400 | `StatusDate` before the latest Referral / Re-referral Date |
+| `Date of Initial Evaluation is required when the reason is "{reason}"` | 400 | No `InitialEvalDate` and `RefStatus` is 4 or 5 (checked on the merged record, so also when an update changes the reason or clears the date) |
 | `Date of Initial Evaluation cannot be before Date of Birth` | 400 | `InitialEvalDate < DOB` |
 | `Date of Initial Evaluation cannot be after the date the status was determined` | 400 | `InitialEvalDate > StatusDate` |
 | `NOPR Form could not be read back after saving` | 500 | Insert succeeded but the row wasn't found |

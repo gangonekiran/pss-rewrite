@@ -285,3 +285,30 @@ describe('NOPR Form Service - region check', () => {
     expect(repository.regionExists).not.toHaveBeenCalled();
   });
 });
+describe('NOPR Form Service - Date of Initial Evaluation required for reasons 4 and 5', () => {
+  it('rejects a new form with reason 5 and no Date of Initial Evaluation', async () => {
+    await expect(create('123', { ...validCreate, RefStatus: 5 })).rejects.toMatchObject({
+      message:
+        'Date of Initial Evaluation is required when the reason is "Eligible - Services Declined by Family"',
+      status: 400,
+    });
+    expect(repository.insert).not.toHaveBeenCalled();
+  });
+
+  it('rejects changing an older form without the date to reason 4', async () => {
+    vi.mocked(repository.findOne).mockResolvedValue({ ...existingForm, RefStatus: 1, InitialEvalDate: null });
+
+    await expect(update('123', '10', { RefStatus: 4 })).rejects.toThrow(
+      'Date of Initial Evaluation is required when the reason is "Evaluated - Not Eligible"',
+    );
+    expect(repository.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects clearing the date on a form with reason 4', async () => {
+    vi.mocked(repository.findOne).mockResolvedValue(existingForm);
+
+    await expect(update('123', '10', { InitialEvalDate: null })).rejects.toThrow(
+      'Date of Initial Evaluation is required',
+    );
+  });
+});

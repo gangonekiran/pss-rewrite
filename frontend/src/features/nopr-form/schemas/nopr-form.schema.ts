@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { NoprFormValues } from '../../../types/nopr-form';
+import { isInitialEvalRequired, type NoprFormValues } from '../../../types/nopr-form';
 import { formatDate, isCalendarDate, toDateInput } from '../../../utils/date';
 
 const date = z.string().refine((value) => !value || isCalendarDate(value), 'Enter a valid date.');
@@ -37,6 +37,10 @@ export function createNoprFormSchema(dob: unknown, mostRecentReferral: unknown) 
             `Cannot be before the most recent referral date (${formatDate(referral)}).`,
           );
         }
+      }
+
+      if (!v.InitialEvalDate && isInitialEvalRequired(v.RefStatus)) {
+        issue('InitialEvalDate', 'Date of Initial Evaluation is required for this reason.');
       }
 
       if (evalDate) {

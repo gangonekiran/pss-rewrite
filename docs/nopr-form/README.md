@@ -6,7 +6,7 @@ Documentation set for the **No One Plan Resulting (NOPR) Form** of the PSS rewri
 | ----- | ------ |
 | Frontend | [frontend/src/features/nopr-form](../../frontend/src/features/nopr-form), [services/nopr-form.service.ts](../../frontend/src/services/nopr-form.service.ts), [types/nopr-form.ts](../../frontend/src/types/nopr-form.ts), shared [common-info](../../frontend/src/features/common-info) and [utils/date.ts](../../frontend/src/utils/date.ts) |
 | Backend | [backend/src/modules/nopr-form](../../backend/src/modules/nopr-form) — `/api/nopr-forms`; shared [utils/form-values.ts](../../backend/src/utils/form-values.ts) and [utils/sql-columns.ts](../../backend/src/utils/sql-columns.ts) |
-| Database | `dbCDD.dbo.stblNoOnePlanForm` (+ new column `InitialEvalDate`, [database/add-InitialEvalDate.sql](database/add-InitialEvalDate.sql)) |
+| Database | `dbCDD.dbo.stblNoOnePlanForm` (+ new column `InitialEvalDate`, [sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql](../../sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql)) |
 | Entry point | Client screen → Input Forms tab → **No One Plan** ([client docs](../client/README.md)) |
 
 ## Work items → documents
@@ -22,7 +22,7 @@ Documentation set for the **No One Plan Resulting (NOPR) Form** of the PSS rewri
 | Field-Spec Table | [06-field-spec.md](06-field-spec.md) | `NoprForm-Field-Spec-Table.docx` |
 | ERD | [07-erd.md](07-erd.md) | `NoprForm-ERD.docx` |
 | Normalization Notes | [08-normalization-notes.md](08-normalization-notes.md) | `NoprForm-Normalization-Notes.docx` |
-| Database Info | [10-database-info.md](10-database-info.md) + [database/stblNoOnePlanForm.sql](database/stblNoOnePlanForm.sql) + [database/add-InitialEvalDate.sql](database/add-InitialEvalDate.sql) | `NoprForm-Database-Info.docx` |
+| Database Info | [10-database-info.md](10-database-info.md) + [database/stblNoOnePlanForm.sql](database/stblNoOnePlanForm.sql) + [sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql](../../sql/2026-11-25_01_stblNoOnePlanForm_add_InitialEvalDate.sql) | `NoprForm-Database-Info.docx` |
 
 Word versions are in [word/](word/). The UI mock-up made before the build is in [mock/](mock/).
 
@@ -44,7 +44,7 @@ Out of scope: the Input Forms grid and the client screen (see [client docs](../c
 
 | # | Change | Source |
 | - | ------ | ------ |
-| 1 | New field **Date of Initial Evaluation** (optional), saved in a new column `InitialEvalDate`. Staff used to type it into the client's Notes. | [Request], [Decision] |
+| 1 | New field **Date of Initial Evaluation**, saved in a new column `InitialEvalDate`. Staff used to type it into the client's Notes. Required when the reason is 4 *Evaluated - Not Eligible* or 5 *Eligible - Services Declined by Family*, optional otherwise (applies on every save, including older forms). | [Request], [Decision]; required for 4/5: [Request, Data and Reporting Coordinator, 2026-11-20] |
 | 2 | **Date above status was determined** can't be before the child's **most recent referral date** (latest Referral Date or Re-referral Date). | [Decision] |
 | 3 | `FormDate` is always saved as the **status date**, because FITP reads it as the exit (voucher turned off) date. The legacy form saved the last day of the reporting month. | [Decision] |
 | 4 | New reason **8 — Initial Contact Not Made**, listed first. | [Request] |
