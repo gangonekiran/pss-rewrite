@@ -1,24 +1,8 @@
-/***************************************************************************************************
-										Agency of Human Services
-								Stand-Alone Script (Template version: 1.4)
-****************************************************************************************************
-NAME:			AlterGet_NOPR_Forms_rpt
-SOURCE FILE:	002_Get_NOPR_Forms_rpt_add_InitialEvalDate.sql
-PURPOSE:		Adds InitialEvalDate (Date of Initial Evaluation) to the NOPR Forms report.
-				Requested by the Data and Reporting Coordinator (User Story 87903).
-				Run after 001_stblNoOnePlanForm_add_InitialEvalDate.sql.
-				The new column is returned LAST so the existing columns keep their positions.
-DATA TABLES:	stblPeople, stblReportingRegion, stblNoOnePlanForm, stblReportingRegion
-ERROR NUMBERS:	21 - 50000 = Run-time error (SQL Server generated)
-				50009 = Data/Schema integrity error (developer generated)
-TEST SCRIPT:	CreateGet_NOPR_Forms_rpt_TEST.sql
-ROLLBACK:		Re-run the previous version of the procedure (without InitialEvalDate).
-============================================ CHANGE LOG ============================================
-NAME			DATE		CONTROL#			ACTION
-====================================================================================================
-Anna Goren		10/1/2019	1.0 (CDD_Internal)	Created script from template v1.4.
-L. Jagirala				1.1 (US 87903)		Added InitialEvalDate to the result.
-***************************************************************************************************/
+/*
+  NOPR Forms report: add InitialEvalDate (Date of Initial Evaluation).
+  Requested in User Story 87903. Run after 001_stblNoOnePlanForm_add_InitialEvalDate.sql.
+  The new column is returned last so the existing columns keep their positions.
+*/
 USE [dbCDD]
 GO
 
@@ -31,29 +15,6 @@ ALTER PROCEDURE [dbo].[Get_NOPR_Forms_rpt]
 	@txtFormEnd AS DATE,
 	@DebugMode AS BIT = 0
 AS
-/***************************************************************************************************
-										Agency of Human Services
-								Stored Procedure (Template version: 1.8)
-****************************************************************************************************
-NAME:				Get_NOPR_Forms_rpt
-SOURCE FILE:		Get_NOPR_Forms_rpt.sql
-REQUIRED PARAMETERS:@txtFormStart is the start date for form date range
-					@txtFormEnd is the end date for form date range
-PURPOSE:			Returns data for NOPR_Forms report
-DATA TABLES:		stblPeople, stblReportingRegion, stblNoOnePlanForm, stblReportingRegion
-RETURN VALUES:		0 = Success
-					1 = Processing error occurred
-ERROR NUMBERS:		21 - 50000 = Run-time error (SQL Server generated)
-					50001 = Required parameter not supplied error (developer generated)
-					50002 = Parameter invalid error (developer generated)
-					50003 = Data/Schema integrity error (developer generated)
-TEST SCRIPT:		Get_NOPR_Forms_rpt_TEST.sql
-============================================ CHANGE LOG ============================================
-NAME			DATE		CONTROL#			ACTION
-====================================================================================================
-Anna Goren		10/01/2019	1.0 (CDD_Internal)	Created stored procedure from template v1.8.
-L. Jagirala				1.1 (US 87903)		Added nop.InitialEvalDate (last column).
-***************************************************************************************************/
 /*#################################### INITIALIZATION SECTION ####################################*/
 -- NOTE: ALL constants and variables must be declared in this section.
 BEGIN TRY
@@ -111,7 +72,7 @@ SELECT DISTINCT rr.RName
 	,nop.Screening
 	,nop.ReferredBack
 	,nop.StatusDate
-	,nop.InitialEvalDate	-- 1.1: Date of Initial Evaluation
+	,nop.InitialEvalDate	-- Date of Initial Evaluation (US 87903)
 FROM stblPeople AS p
 LEFT JOIN stblReportingRegion AS rr ON p.Region = rr.ID
 LEFT JOIN stblNoOnePlanForm AS nop ON p.ChildID = nop.ChildID
