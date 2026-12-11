@@ -51,6 +51,10 @@ const swaggerOptions: swaggerJSDoc.Options = {
         name: "NOPR Forms",
         description: "No One Plan Resulting form (stblNoOnePlanForm) APIs",
       },
+      {
+        name: "Referral Forms",
+        description: "Referral form (stblReferralForm) APIs",
+      },
     ],
 
     components: {

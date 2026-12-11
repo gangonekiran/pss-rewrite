@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral Form Mock</title>
+<!-- Styles copy the Tailwind classes used by the Exit, Insurance and NOPR Form screens. Sample data is fictional. -->
+<style>
+  :root {
+    --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb; --gray-300: #d1d5db; --gray-400: #9ca3af;
+    --gray-500: #6b7280; --gray-700: #374151; --gray-800: #1f2937; --gray-900: #111827;
+    --blue-50: #eff6ff; --blue-100: #dbeafe; --blue-700: #1d4ed8; --green-50: #f0fdf4; --green-100: #dcfce7;
+    --green-600: #16a34a; --green-700: #15803d; --red-600: #dc2626; --amber-50: #fffbeb; --amber-200: #fde68a; --amber-800: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--gray-900); font-family: system-ui, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.43; -webkit-font-smoothing: antialiased; }
+  .topbar { background: #fff; border-bottom: 1px solid var(--gray-200); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .topbar h1 { margin: 0; font-size: 18px; font-weight: 600; color: var(--gray-800); }
+  .topbar small { color: var(--gray-500); font-weight: 500; margin-left: 8px; font-size: 13px; }
+  .views { display: inline-flex; border: 1px solid var(--gray-300); border-radius: 6px; overflow: hidden; }
+  .views button { border: 0; background: #fff; padding: 6px 14px; font: inherit; font-size: 13px; color: var(--gray-700); cursor: pointer; }
+  .views button + button { border-left: 1px solid var(--gray-300); }
+  .views button[aria-pressed=true] { background: var(--green-50); color: var(--green-700); font-weight: 600; }
+  .content { padding: 20px; display: flex; flex-direction: column; gap: 24px; }
+  .card { background: #fff; border: 1px solid var(--gray-200); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .section { padding: 20px; }
+  .section > .head { margin-bottom: 20px; }
+  h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--gray-900); }
+  .desc { margin: 2px 0 0; font-size: 14px; color: var(--gray-500); }
+  .subsection { margin-top: 24px; border-top: 1px solid var(--gray-100); padding-top: 20px; }
+  h3 { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--gray-800); display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--blue-700); background: var(--blue-100); border-radius: 999px; padding: 1px 8px; }
+
+  /* Client Information (common-info ClientInformation) */
+  .client-head { background: var(--blue-50); border-radius: 8px 8px 0 0; padding: 8px 16px; display: flex; align-items: center; gap: 8px; }
+  .client-head small { font-size: 12px; font-weight: 500; color: var(--gray-500); }
+  .client-body { padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 24px; }
+  .item .k { font-size: 12px; font-weight: 500; color: var(--gray-500); }
+  .item .v { margin-top: 4px; min-height: 20px; font-size: 14px; font-weight: 600; color: var(--gray-900); word-break: break-word; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .span2 { grid-column: span 2; }
+  .span3 { grid-column: span 3; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field label, .label { font-size: 14px; font-weight: 500; color: var(--gray-700); }
+  .req { margin-left: 4px; color: var(--red-600); }
+  .hint { font-size: 12px; color: var(--gray-500); }
+  .error { font-size: 12px; color: var(--red-600); }
+  .static { font-size: 14px; font-weight: 600; color: var(--gray-900); padding-top: 2px; }
+  input[type=text], input[type=date], input[type=email], input[type=tel], input[type=search], select {
+    height: 40px; width: 100%; border: 1px solid var(--gray-300); border-radius: 6px; background: #fff; padding: 0 12px;
+    font: inherit; font-size: 14px; color: var(--gray-900); outline: none; }
+  input:focus, select:focus { border-color: var(--green-600); box-shadow: 0 0 0 2px var(--green-100); }
+  input:disabled, select:disabled { background: var(--gray-100); cursor: not-allowed; }
+  input.invalid { border-color: var(--red-600); }
+
+  /* Option cards (optionClass) */
+  .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+  .options.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .options.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .option { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; border: 1px solid var(--gray-200); border-radius: 6px; padding: 8px 12px; font-size: 14px; color: var(--gray-800); }
+  .option:hover { background: var(--gray-50); }
+  .option:has(:checked) { border-color: var(--green-600); background: var(--green-50); }
+  .option input { margin: 2px 0 0; width: 16px; height: 16px; flex: none; accent-color: var(--green-600); }
+  .option.with-text { flex-wrap: wrap; }
+  .option.with-text input[type=text] { height: 32px; margin-top: 6px; flex-basis: 100%; }
+  .options-label { margin-bottom: 8px; }
+  .gap-top { margin-top: 20px; }
+
+  /* Referral source picker */
+  .finder { position: relative; }
+  .finder svg { position: absolute; left: 12px; top: 12px; width: 16px; height: 16px; color: var(--gray-400); pointer-events: none; }
+  .finder input { padding-left: 36px; }
+  .results { position: absolute; z-index: 5; left: 0; right: 0; top: 44px; background: #fff; border: 1px solid var(--gray-200); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.08); max-height: 260px; overflow: auto; }
+  .results button { display: block; width: 100%; text-align: left; border: 0; background: #fff; padding: 8px 12px; font: inherit; cursor: pointer; }
+  .results button:hover, .results button:focus { background: var(--gray-50); outline: none; }
+  .results .name { font-weight: 600; color: var(--gray-900); }
+  .results .meta { font-size: 12px; color: var(--gray-500); }
+  .results .empty { padding: 10px 12px; color: var(--gray-500); font-size: 13px; }
+  .source-card { border: 1px solid var(--green-600); background: var(--green-50); border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px 24px; }
+  .source-card .actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; border-top: 1px solid var(--green-100); padding-top: 10px; }
+  .new-source { border: 1px dashed var(--gray-300); border-radius: 8px; padding: 16px; background: var(--gray-50); }
+  .row-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--gray-500); font-size: 12px; margin: 12px 0; }
+  .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--gray-200); }
+
+  /* Referral Sources page (AC2) */
+  .toolbar { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: .03em; padding: 8px 12px; border-bottom: 1px solid var(--gray-200); background: var(--gray-50); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--gray-100); vertical-align: top; }
+  tr.sel td { background: var(--green-50); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--gray-200); border-radius: 8px; }
+  .detail { margin-top: 16px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px 24px; }
+  .note { background: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-800); border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+
+  .footer { background: #fff; border-top: 1px solid var(--gray-200); padding: 16px 20px; display: flex; justify-content: flex-end; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .btn-sm { padding: 5px 10px; font-size: 13px; }
+  .btn-cancel, .btn-light { background: #fff; border: 1px solid var(--gray-300); color: var(--gray-700); }
+  .btn-save { background: var(--green-700); border: 1px solid var(--green-700); color: #fff; }
+  .btn-link { background: none; border: 0; color: var(--green-700); padding: 0; font-weight: 600; }
+  .btn svg { width: 16px; height: 16px; }
+  .toast { position: fixed; right: 20px; bottom: 80px; background: var(--gray-900); color: #fff; border-radius: 6px; padding: 10px 14px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 900px) {
+    .grid3, .grid4, .toolbar { grid-template-columns: 1fr; }
+    .span2, .span3 { grid-column: auto; }
+    .options, .options.three, .options.four { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1 id="pageTitle">New Referral Form <small>Client ID: 9</small></h1>
+  <div class="views" role="group" aria-label="Mock view">
+    <button type="button" id="viewForm" aria-pressed="true">Referral Form</button>
+    <button type="button" id="viewSources" aria-pressed="false">Referral Sources</button>
+  </div>
+</div>
+
+<!-- ============================== VIEW 1: REFERRAL FORM ============================== -->
+<div id="formView">
+<div class="content">
+  <!-- 1. Client Information (read only) -->
+  <section class="card">
+    <div class="client-head"><h2>Client Information</h2><small>(Read Only)</small></div>
+    <div class="client-body">
+      <div class="item"><div class="k">Child Last Name</div><div class="v">Austin</div></div>
+      <div class="item"><div class="k">Child First Name</div><div class="v">Jane</div></div>
+      <div class="item"><div class="k">SSN</div><div class="v">123-45-6789</div></div>
+      <div class="item"><div class="k">SSN Type</div><div class="v">SSN</div></div>
+      <div class="item"><div class="k">DOB</div><div class="v">01/11/1996</div></div>
+      <div class="item"><div class="k">Gender</div><div class="v">Female</div></div>
+    </div>
+  </section>
+
+  <!-- 2. General Information -->
+  <section class="card section">
+    <div class="head">
+      <h2>General Information</h2>
+      <p class="desc">Status: Referred – In process of Screening or Evaluation.</p>
+    </div>
+    <div class="grid3">
+      <div class="field"><label>Region<span class="req">*</span></label>
+        <select><option>St. Johnsbury</option><option>Barre</option><option>Burlington</option></select></div>
+      <div class="field"><label>Date of Referral<span class="req">*</span></label><input type="date" value="2026-11-02"></div>
+      <div class="field"><label>Month Reporting</label><select><option></option><option>November</option></select></div>
+      <div class="field"><label>Supervisory Union</label><select><option></option></select></div>
+      <div class="field"><label>Town</label><select><option></option></select></div>
+      <div class="field"><label>County</label><select><option></option></select></div>
+    </div>
+
+    <div class="subsection">
+      <h3>Service Coordinator</h3>
+      <div class="options"><label class="option"><input type="checkbox" id="familySc"><span>Family is Service Coordinator</span></label></div>
+      <div class="grid3 gap-top">
+        <div class="field"><label>First Name</label><input type="text" class="sc"></div>
+        <div class="field"><label>Last Name</label><input type="text" class="sc"></div>
+      </div>
+      <p class="hint" style="margin:6px 0 0">If the family is the service coordinator, enter another contact name. Do not enter the family's name.</p>
+      <div class="label options-label gap-top">CIS Service Coordinator</div>
+      <div class="options three">
+        <label class="option"><input type="radio" name="scType"><span>EI</span></label>
+        <label class="option"><input type="radio" name="scType"><span>School</span></label>
+        <label class="option with-text"><input type="radio" name="scType"><span>Other</span><input type="text" aria-label="Other service coordinator"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Child and Family Information -->
+  <section class="card section">
+    <div class="head"><h2>Child and Family Information</h2></div>
+    <div class="label options-label">Ethnicity <span class="hint">(choose one)</span></div>
+    <div class="options three">
+      <label class="option"><input type="radio" name="eth"><span>Hispanic or Latino</span></label>
+      <label class="option"><input type="radio" name="eth"><span>American Indian or Alaska Native</span></label>
+      <label class="option"><input type="radio" name="eth"><span>Asian</span></label>
+      <label class="option"><input type="radio" name="eth"><span>Black or African American</span></label>
+      <label class="option"><input type="radio" name="eth"><span>Native Hawaiian or Other Pacific Islander</span></label>
+      <label class="option"><input type="radio" name="eth"><span>White</span></label>
+      <label class="option"><input type="radio" name="eth"><span>Two or more races</span></label>
+    </div>
+
+    <div class="grid3 gap-top">
+      <div class="field"><label>Primary Language</label><select><option>English</option><option>Other</option></select></div>
+      <div class="field"><label>Secondary Language</label><select><option></option><option>English</option><option>Other</option></select></div>
+    </div>
+
+    <div class="label options-label gap-top">Custody</div>
+    <div class="options four">
+      <label class="option"><input type="radio" name="custody"><span>Parent</span></label>
+      <label class="option"><input type="radio" name="custody"><span>Guardian/Foster Parent</span></label>
+      <label class="option"><input type="radio" name="custody"><span>DCF Family Services CAPTA</span></label>
+      <label class="option"><input type="radio" name="custody"><span>DCF Family Services NOT CAPTA</span></label>
+    </div>
+
+    <div class="grid3 gap-top">
+      <div>
+        <div class="label options-label">Educational Surrogate</div>
+        <div class="options three">
+          <label class="option"><input type="radio" name="surr"><span>Yes</span></label>
+          <label class="option"><input type="radio" name="surr"><span>No</span></label>
+          <label class="option"><input type="radio" name="surr"><span>Requested</span></label>
+        </div>
+      </div>
+      <div>
+        <div class="label options-label">Insurance Enrollment <span class="hint">(check all that apply)</span></div>
+        <div class="options three">
+          <label class="option"><input type="checkbox"><span>Medicaid</span></label>
+          <label class="option"><input type="checkbox"><span>Private</span></label>
+          <label class="option"><input type="checkbox"><span>No Insurance</span></label>
+        </div>
+      </div>
+      <div>
+        <div class="label options-label">Enrolled in (receiving services from) CSHN</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="cshn"><span>Yes</span></label>
+          <label class="option"><input type="radio" name="cshn"><span>No</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Referral Source (User Story 84660) -->
+  <section class="card section" id="sourceSection">
+    <div class="head">
+      <h2>Referral Source</h2>
+      <p class="desc">Who referred the child. Choose every kind of source that applies, then find the person or organization that made the referral, or add a new one.</p>
+    </div>
+
+    <div class="label options-label">Source(s) of Referral<span class="req">*</span> <span class="hint">(check all that apply)</span></div>
+    <div class="options" id="sourceTypes">
+      <label class="option"><input type="checkbox" value="CIS Intake Team"><span>Children's Integrated Services Intake Team</span></label>
+      <label class="option"><input type="checkbox" value="School/EEE"><span>School/EEE</span></label>
+      <label class="option"><input type="checkbox" value="Primary Health Care Provider" checked><span>Primary Health Care Provider</span></label>
+      <label class="option"><input type="checkbox" value="DCF - Family Services"><span>DCF - Family Services</span></label>
+      <label class="option"><input type="checkbox" value="Child Care Program/EHS/HS/PCC"><span>Child Care Program/EHS/HS/PCC</span></label>
+      <label class="option"><input type="checkbox" value="Non Medicaid, Non EI"><span>Non Medicaid, Non EI</span></label>
+      <label class="option"><input type="checkbox" value="Family"><span>Family (includes Foster Parents)</span></label>
+      <label class="option with-text"><input type="checkbox" value="Other" id="srcOther"><span>Other</span><input type="text" id="srcOtherText" aria-label="Other source of referral" disabled></label>
+    </div>
+
+    <div class="subsection">
+      <h3>Referral Source Details <span class="badge">New</span></h3>
+
+      <!-- Picker: find a saved source -->
+      <div id="picker">
+        <div class="field">
+          <label for="find">Find a referral source</label>
+          <div class="finder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="find" placeholder="Search by name, organization or phone" autocomplete="off">
+            <div class="results" id="results" hidden></div>
+          </div>
+          <span class="hint">Pick a saved source so the same contact isn't entered twice.</span>
+        </div>
+        <div class="or">or</div>
+        <button type="button" class="btn btn-light" id="addNew">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Add a new referral source
+        </button>
+      </div>
+
+      <!-- New source form -->
+      <div class="new-source" id="newForm" hidden>
+        <div class="grid3">
+          <div class="field"><label>Contact Name<span class="req">*</span></label><input type="text" id="nName"><span class="error" id="eName" hidden>Contact Name is required.</span></div>
+          <div class="field"><label>Organization<span class="req">*</span></label><input type="text" id="nOrg"><span class="error" id="eOrg" hidden>Organization is required.</span></div>
+          <div class="field"><label>Source Type<span class="req">*</span></label>
+            <select id="nType">
+              <option>Primary Health Care Provider</option><option>School/EEE</option><option>Child Care Program/EHS/HS/PCC</option>
+              <option>DCF - Family Services</option><option>CIS Intake Team</option><option>Family</option><option>Other</option>
+            </select></div>
+          <div class="field"><label>Phone</label><input type="tel" id="nPhone" placeholder="802-555-0100"><span class="error" id="ePhone" hidden>Enter a 10-digit phone number.</span></div>
+          <div class="field"><label>Email</label><input type="email" id="nEmail"><span class="error" id="eEmail" hidden>Enter a valid email address.</span></div>
+          <div class="field"><label>Fax</label><input type="tel" id="nFax"></div>
+          <div class="field span2"><label>Street Address</label><input type="text" id="nStreet"></div>
+          <div class="field"><label>Town</label><input type="text" id="nTown"></div>
+          <div class="field"><label>State</label><input type="text" id="nState" value="VT"></div>
+          <div class="field"><label>ZIP</label><input type="text" id="nZip"></div>
+        </div>
+        <p class="hint" style="margin:10px 0 0">At least a phone number or an email is needed so the referral source can be contacted.</p>
+        <span class="error" id="eContact" hidden>Enter a phone number or an email.</span>
+        <div class="row-actions">
+          <button type="button" class="btn btn-light" id="cancelNew">Cancel</button>
+          <button type="button" class="btn btn-save" id="saveNew">Save referral source</button>
+        </div>
+      </div>
+
+      <!-- Selected source -->
+      <div id="selected" hidden>
+        <div class="source-card">
+          <div class="item"><div class="k">Contact Name</div><div class="v" id="sName"></div></div>
+          <div class="item"><div class="k">Organization</div><div class="v" id="sOrg"></div></div>
+          <div class="item"><div class="k">Source Type</div><div class="v" id="sType"></div></div>
+          <div class="item"><div class="k">Phone</div><div class="v" id="sPhone"></div></div>
+          <div class="item"><div class="k">Email</div><div class="v" id="sEmail"></div></div>
+          <div class="item"><div class="k">Address</div><div class="v" id="sAddr"></div></div>
+          <div class="actions">
+            <button type="button" class="btn btn-light btn-sm" id="change">Choose a different source</button>
+          </div>
+        </div>
+        <p class="hint" style="margin:8px 0 0">Saved with this referral. Changes to a contact's details are made on the Referral Sources screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Referring Concerns -->
+  <section class="card section">
+    <div class="head"><h2>Referring Concern(s)</h2><p class="desc">Check all that apply.</p></div>
+    <div class="options">
+      <label class="option"><input type="checkbox"><span>All Developmental Areas</span></label>
+      <label class="option"><input type="checkbox"><span>Social/Emotional</span></label>
+      <label class="option"><input type="checkbox"><span>Adaptive</span></label>
+      <label class="option"><input type="checkbox"><span>On-going Screening</span></label>
+      <label class="option"><input type="checkbox"><span>Cognitive</span></label>
+      <label class="option with-text"><input type="checkbox" id="conOther"><span>Other</span><input type="text" id="conOtherText" aria-label="Other referring concern" disabled></label>
+      <label class="option"><input type="checkbox"><span>Communication (Speech/Language)</span></label>
+      <label class="option"><input type="checkbox"><span>Motor</span></label>
+    </div>
+  </section>
+</div>
+
+<div class="footer">
+  <button class="btn btn-cancel" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    Cancel
+  </button>
+  <button class="btn btn-save" type="button" id="saveForm">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+    Save
+  </button>
+</div>
+</div>
+
+<!-- ============================== VIEW 2: REFERRAL SOURCES (AC2) ============================== -->
+<div id="sourcesView" hidden>
+<div class="content">
+  <section class="card section">
+    <div class="head">
+      <h2>Referral Sources</h2>
+      <p class="desc">Find and view the referral sources saved in CIS.</p>
+    </div>
+    <div class="toolbar">
+      <div class="field"><label for="q">Search</label>
+        <div class="finder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="q" placeholder="Name, organization, phone or email">
+        </div>
+      </div>
+      <div class="field"><label for="typeFilter">Source Type</label>
+        <select id="typeFilter"><option value="">All types</option></select></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Contact Name</th><th>Organization</th><th>Source Type</th><th>Phone</th><th>Email</th><th>Referrals</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="count" style="margin:8px 0 0"></p>
+
+    <div class="card section detail" id="detail" hidden>
+      <div class="head"><h2 id="dTitle"></h2><p class="desc" id="dSub"></p></div>
+      <div class="detail-grid" id="dGrid"></div>
+      <div class="subsection">
+        <h3>Referrals from this source</h3>
+        <div class="table-wrap">
+          <table><thead><tr><th>Date of Referral</th><th>Client ID</th><th>Region</th></tr></thead><tbody id="dRefs"></tbody></table>
+        </div>
+      </div>
+    </div>
+    <p class="note gap-top">CIS State Team users can search and view referral sources but can't change them.</p>
+  </section>
+</div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  // Fictional sample data. 555-01xx numbers and example.org addresses are reserved for examples.
+  const SOURCES = [
+    { name: 'Dr. Anna Brooks', org: 'Riverbend Pediatrics', type: 'Primary Health Care Provider', phone: '802-555-0142', email: 'abrooks@example.org', street: '12 Main Street', town: 'St. Johnsbury', state: 'VT', zip: '05819', refs: [['11/02/2026', 9, 'St. Johnsbury'], ['09/14/2026', 41, 'St. Johnsbury'], ['06/03/2026', 57, 'Newport']] },
+    { name: 'Mark Ellison', org: 'Hilltop Family Health Center', type: 'Primary Health Care Provider', phone: '802-555-0177', email: 'mellison@example.org', street: '88 Elm Avenue', town: 'Barre', state: 'VT', zip: '05641', refs: [['10/21/2026', 63, 'Barre']] },
+    { name: 'Lucy Tran', org: 'Little Sprouts Child Care', type: 'Child Care Program/EHS/HS/PCC', phone: '802-555-0119', email: '', street: '5 School Lane', town: 'Lyndonville', state: 'VT', zip: '05851', refs: [['08/30/2026', 72, 'St. Johnsbury']] },
+    { name: 'Omar Haddad', org: 'Northfield School District – EEE', type: 'School/EEE', phone: '', email: 'ohaddad@example.org', street: '', town: 'Northfield', state: 'VT', zip: '', refs: [['07/11/2026', 80, 'Barre'], ['05/19/2026', 84, 'Barre']] },
+    { name: 'Grace Whitfield', org: 'DCF Family Services – District Office', type: 'DCF - Family Services', phone: '802-555-0163', email: 'gwhitfield@example.org', street: '200 State Road', town: 'Burlington', state: 'VT', zip: '05401', refs: [['10/05/2026', 91, 'Burlington']] },
+    { name: 'Sam Patel', org: 'Riverbend Pediatrics', type: 'Primary Health Care Provider', phone: '802-555-0148', email: 'spatel@example.org', street: '12 Main Street', town: 'St. Johnsbury', state: 'VT', zip: '05819', refs: [] },
+  ];
+  const addr = (s) => [s.street, s.town, [s.state, s.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ') || '—';
+  const show = (id, on) => { $(id).hidden = !on; };
+  const toast = (msg) => { $('toast').textContent = msg; show('toast', true); clearTimeout(toast.t); toast.t = setTimeout(() => show('toast', false), 2500); };
+  const matches = (s, q) => [s.name, s.org, s.phone, s.email].join(' ').toLowerCase().includes(q.toLowerCase().trim());
+
+  /* ---- Other text boxes follow their check box ---- */
+  for (const [box, text] of [['srcOther', 'srcOtherText'], ['conOther', 'conOtherText']]) {
+    $(box).addEventListener('change', () => { $(text).disabled = !$(box).checked; if (!$(box).checked) $(text).value = ''; });
+  }
+
+  /* ---- Find a saved source ---- */
+  function renderResults() {
+    const q = $('find').value;
+    if (!q.trim()) { show('results', false); return; }
+    const hits = SOURCES.filter((s) => matches(s, q));
+    $('results').innerHTML = hits.length
+      ? hits.map((s, i) => `<button type="button" data-i="${SOURCES.indexOf(s)}"><div class="name">${s.name}</div><div class="meta">${s.org} · ${s.type}${s.phone ? ' · ' + s.phone : ''}</div></button>`).join('')
+      : '<div class="empty">No referral source found. Use “Add a new referral source”.</div>';
+    show('results', true);
+  }
+  $('find').addEventListener('input', renderResults);
+  $('find').addEventListener('focus', renderResults);
+  $('results').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) select(SOURCES[+b.dataset.i]); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.finder')) show('results', false); });
+
+  function select(s) {
+    $('sName').textContent = s.name; $('sOrg').textContent = s.org; $('sType').textContent = s.type;
+    $('sPhone').textContent = s.phone || '—'; $('sEmail').textContent = s.email || '—'; $('sAddr').textContent = addr(s);
+    show('picker', false); show('newForm', false); show('selected', true); show('results', false); $('find').value = '';
+    // Tick the matching kind of source if it isn't ticked yet.
+    const box = [...document.querySelectorAll('#sourceTypes input')].find((b) => b.value === s.type || (s.type === 'Family' && b.value === 'Family'));
+    if (box) box.checked = true;
+  }
+  $('change').addEventListener('click', () => { show('selected', false); show('picker', true); $('find').focus(); });
+
+  /* ---- Add a new source ---- */
+  $('addNew').addEventListener('click', () => { show('picker', false); show('newForm', true); $('nName').focus(); });
+  $('cancelNew').addEventListener('click', () => { show('newForm', false); show('picker', true); });
+  $('saveNew').addEventListener('click', () => {
+    const v = (id) => $(id).value.trim();
+    const errs = {
+      eName: !v('nName'), eOrg: !v('nOrg'),
+      ePhone: !!v('nPhone') && v('nPhone').replace(/\D/g, '').length !== 10,
+      eEmail: !!v('nEmail') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('nEmail')),
+      eContact: !v('nPhone') && !v('nEmail'),
+    };
+    for (const [id, bad] of Object.entries(errs)) show(id, bad);
+    $('nName').classList.toggle('invalid', errs.eName); $('nOrg').classList.toggle('invalid', errs.eOrg);
+    $('nPhone').classList.toggle('invalid', errs.ePhone || errs.eContact); $('nEmail').classList.toggle('invalid', errs.eEmail || errs.eContact);
+    if (Object.values(errs).some(Boolean)) return;
+    const s = { name: v('nName'), org: v('nOrg'), type: $('nType').value, phone: v('nPhone'), email: v('nEmail'), street: v('nStreet'), town: v('nTown'), state: v('nState'), zip: v('nZip'), refs: [] };
+    SOURCES.push(s); renderTable();
+    for (const id of ['nName', 'nOrg', 'nPhone', 'nEmail', 'nFax', 'nStreet', 'nTown', 'nZip']) $(id).value = '';
+    select(s); toast('Referral source saved.');
+  });
+
+  $('saveForm').addEventListener('click', () => toast('Referral Form saved successfully.'));
+
+  /* ---- Referral Sources page (AC2) ---- */
+  const types = [...new Set(SOURCES.map((s) => s.type))].sort();
+  $('typeFilter').innerHTML += types.map((t) => `<option>${t}</option>`).join('');
+  function renderTable() {
+    const q = $('q').value, t = $('typeFilter').value;
+    const list = SOURCES.filter((s) => (!q.trim() || matches(s, q)) && (!t || s.type === t));
+    $('rows').innerHTML = list.map((s) => `<tr data-i="${SOURCES.indexOf(s)}"><td><strong>${s.name}</strong></td><td>${s.org}</td><td>${s.type}</td><td>${s.phone || '—'}</td><td>${s.email || '—'}</td><td>${s.refs.length}</td><td><button type="button" class="btn-link">View</button></td></tr>`).join('')
+      || '<tr><td colspan="7" style="color:var(--gray-500)">No referral sources match the search.</td></tr>';
+    $('count').textContent = `${list.length} of ${SOURCES.length} referral sources`;
+  }
+  $('q').addEventListener('input', renderTable);
+  $('typeFilter').addEventListener('change', renderTable);
+  $('rows').addEventListener('click', (e) => {
+    const tr = e.target.closest('tr[data-i]'); if (!tr) return;
+    document.querySelectorAll('#rows tr').forEach((r) => r.classList.toggle('sel', r === tr));
+    const s = SOURCES[+tr.dataset.i];
+    $('dTitle').textContent = s.name; $('dSub').textContent = `${s.org} · ${s.type}`;
+    $('dGrid').innerHTML = [['Phone', s.phone || '—'], ['Email', s.email || '—'], ['Address', addr(s)], ['Referrals', s.refs.length]]
+      .map(([k, v]) => `<div class="item"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+    $('dRefs').innerHTML = s.refs.map(([d, c, r]) => `<tr><td>${d}</td><td>${c}</td><td>${r}</td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--gray-500)">No referrals yet.</td></tr>';
+    show('detail', true);
+  });
+  renderTable();
+
+  /* ---- Mock view switch ---- */
+  function view(sources) {
+    show('formView', !sources); show('sourcesView', sources);
+    $('viewForm').setAttribute('aria-pressed', String(!sources)); $('viewSources').setAttribute('aria-pressed', String(sources));
+    $('pageTitle').innerHTML = sources ? 'Referral Sources' : 'New Referral Form <small>Client ID: 9</small>';
+  }
+  $('viewForm').addEventListener('click', () => view(false));
+  $('viewSources').addEventListener('click', () => view(true));
+
+  // Open on a state given in the URL hash, for screenshots: #new, #selected, #sources, #source-detail
+  const h = location.hash.slice(1);
+  if (h === 'new') { $('addNew').click(); }
+  if (h === 'selected') select(SOURCES[0]);
+  if (h === 'search') { $('find').value = 'riverbend'; renderResults(); }
+  if (h === 'sources' || h === 'source-detail') { view(true); if (h === 'source-detail') document.querySelector('#rows tr[data-i="0"]').click(); }
+  if (h === 'new' || h === 'selected' || h === 'search') document.getElementById('sourceSection').scrollIntoView();
+</script>
+</body>
+</html>
