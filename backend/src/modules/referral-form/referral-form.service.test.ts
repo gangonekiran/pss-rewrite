@@ -15,6 +15,7 @@ vi.mock('./referral-form.repository.js', () => ({
   regionExists: vi.fn(),
   ethnicityExists: vi.fn(),
   findEthnicities: vi.fn(),
+  findSupervisoryUnions: vi.fn(),
 }));
 
 const client: ReferralFormClient = {
@@ -343,10 +344,17 @@ describe('Referral Form Service - defaults', () => {
 describe('Referral Form Service - lookups', () => {
   it('returns the option lists, with ethnicities from the database', async () => {
     vi.mocked(repository.findEthnicities).mockResolvedValue([{ code: 1, label: 'Asian' }]);
+    vi.mocked(repository.findSupervisoryUnions).mockResolvedValue([
+      { code: 9001, label: 'North', inactive: false },
+    ]);
 
     const options = await lookups.options();
 
     expect(options.ethnicity).toEqual([{ code: 1, label: 'Asian' }]);
+    expect(options.supervisoryUnions).toEqual([{ code: 9001, label: 'North', inactive: false }]);
+    expect(options.custody.map((o) => o.code)).toEqual([1, 2, 3, 4]);
+    expect(options.educationalSurrogate.map((o) => o.code)).toEqual([1, 2, 3]);
+    expect(options.cshn.map((o) => o.code)).toEqual([-1, 0]);
     expect(options.svcCordType.map((o) => o.code)).toEqual([1, 2, 3]);
     expect(options.language.map((o) => o.code)).toEqual([1, 2]);
     expect(options.yesNo.map((o) => o.code)).toEqual([-1, 0]);

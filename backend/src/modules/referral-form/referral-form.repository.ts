@@ -6,11 +6,13 @@ import {
   REFERRAL_FORM_TYPE,
   REGION_TABLE,
   SAVED_COLUMNS,
+  SUPERVISORY_UNION_TABLE,
 } from "./referral-form.config.js";
 import type {
   EthnicityOption,
   ReferralFormClient,
   ReferralFormRecord,
+  SupervisoryUnionOption,
 } from "./referral-form.types.js";
 
 type SavedColumn = keyof typeof SAVED_COLUMNS;
@@ -180,6 +182,17 @@ export async function ethnicityExists(ethnicityId: number): Promise<boolean> {
       WHERE ID = @ID;
     `);
   return Number(r.recordset[0]?.Found ?? 0) > 0;
+}
+
+/** Every supervisory union, inactive ones included so older forms can show theirs. */
+export async function findSupervisoryUnions(): Promise<SupervisoryUnionOption[]> {
+  const pool = await getPool();
+  const r = await pool.request().query(`
+    SELECT SU_id AS code, SUName AS label, CAST(ISNULL(Inactive, 0) AS bit) AS inactive
+    FROM ${SUPERVISORY_UNION_TABLE}
+    ORDER BY SortOrder, SUName;
+  `);
+  return r.recordset;
 }
 
 export async function findEthnicities(): Promise<EthnicityOption[]> {

@@ -18,3 +18,9 @@ export interface EthnicityOption {
   code: number;
   label: string;
 }
+
+export interface SupervisoryUnionOption {
+  code: number;
+  label: string;
+  inactive: boolean;
+}

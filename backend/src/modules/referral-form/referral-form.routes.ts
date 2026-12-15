@@ -77,7 +77,11 @@ const router = Router();
  *   get:
  *     tags: [Referral Forms]
  *     summary: Option lists for the Referral form
- *     description: Service coordinator types, languages, Yes/No, ethnicities (slstEthnicity), referral sources and referring concerns.
+ *     description: >
+ *       Service coordinator types, languages, Yes/No, Custody, Educational Surrogate,
+ *       CSHN, ethnicities (slstEthnicity), supervisory unions (slstSU), referral
+ *       sources and referring concerns. The Custody, Educational Surrogate and CSHN
+ *       codes are still to be confirmed against the legacy form.
  *     responses:
  *       200:
  *         description: Option lists

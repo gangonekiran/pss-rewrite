@@ -1,4 +1,7 @@
 import {
+  CSHN,
+  CUSTODY,
+  EDUCATIONAL_SURROGATE,
   LANGUAGE,
   REFERRAL_SOURCES,
   REFERRING_CONCERNS,
@@ -118,12 +121,22 @@ export async function defaults(childIdRaw: unknown): Promise<ReferralFormDefault
 }
 
 export const lookups = {
-  options: async () => ({
-    svcCordType: SVC_CORD_TYPE,
-    language: LANGUAGE,
-    yesNo: YES_NO,
-    ethnicity: await repository.findEthnicities(),
-    referralSources: REFERRAL_SOURCES,
-    referringConcerns: REFERRING_CONCERNS,
-  }),
+  options: async () => {
+    const [ethnicity, supervisoryUnions] = await Promise.all([
+      repository.findEthnicities(),
+      repository.findSupervisoryUnions(),
+    ]);
+    return {
+      svcCordType: SVC_CORD_TYPE,
+      language: LANGUAGE,
+      yesNo: YES_NO,
+      custody: CUSTODY,
+      educationalSurrogate: EDUCATIONAL_SURROGATE,
+      cshn: CSHN,
+      ethnicity,
+      supervisoryUnions,
+      referralSources: REFERRAL_SOURCES,
+      referringConcerns: REFERRING_CONCERNS,
+    };
+  },
 };

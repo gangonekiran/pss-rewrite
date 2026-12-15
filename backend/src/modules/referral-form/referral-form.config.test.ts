@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   COLUMNS,
+  CSHN,
+  CUSTODY,
+  EDUCATIONAL_SURROGATE,
+  SUPERVISORY_UNION_TABLE,
   DEPENDENT_TEXT,
   ETHNICITY_TABLE,
   LANGUAGE,
@@ -22,6 +26,7 @@ describe('Referral Form config - tables and form type', () => {
     expect(REFERRAL_FORM_TABLE).toBe('dbo.stblReferralForm');
     expect(REGION_TABLE).toBe('dbo.stblReportingRegion');
     expect(ETHNICITY_TABLE).toBe('dbo.slstEthnicity');
+    expect(SUPERVISORY_UNION_TABLE).toBe('dbo.slstSU');
   });
 
   it('uses the legacy FormType literal, which fits the nvarchar(12) column', () => {
@@ -104,5 +109,16 @@ describe('Referral Form config - option lists', () => {
       expect(COLUMNS[dep.column].kind).toBe('text');
       expect(COLUMNS).toHaveProperty(dep.when.column);
     }
+  });
+
+  it('lists the legacy Custody, Educational Surrogate and CSHN options', () => {
+    expect(CUSTODY.map((o) => o.label)).toEqual([
+      'Parent',
+      'Guardian/Foster Parent',
+      'DCF Family Services CAPTA',
+      'DCF Family Services NOT CAPTA',
+    ]);
+    expect(EDUCATIONAL_SURROGATE.map((o) => o.label)).toEqual(['Yes', 'No', 'Requested']);
+    expect(CSHN).toBe(YES_NO);
   });
 });

@@ -31,6 +31,7 @@ vi.mock('../../../../types/input-form', () => ({
     { name: 'exit', label: 'Exit Entry' },
     { name: 'insurance', label: 'Insurance Entry' },
     { name: 'no-one-plan', label: 'NOPR Entry' },
+    { name: 'service-grid', label: 'Service Grid Entry' },
   ],
 }));
 
@@ -129,6 +130,31 @@ vi.mock('../../../nopr-form/pages/NoprFormPage', () => ({
       </button>
       <button type="button" onClick={() => void onSaved()}>
         Save nopr page
+      </button>
+    </div>
+  ),
+}));
+
+vi.mock('../../../referral-form/pages/ReferralFormPage', () => ({
+  default: ({
+    childId,
+    formId,
+    onClose,
+    onSaved,
+  }: {
+    childId: number;
+    formId?: number;
+    onClose: () => void;
+    onSaved: () => Promise<void>;
+  }) => (
+    <div data-testid="referral-form-page">
+      <p>Referral page child: {childId}</p>
+      <p>Referral page form: {String(formId)}</p>
+      <button type="button" onClick={onClose}>
+        Close referral page
+      </button>
+      <button type="button" onClick={() => void onSaved()}>
+        Save referral page
       </button>
     </div>
   ),
@@ -460,7 +486,7 @@ test('all form type checkboxes are checked by default', async () => {
   const checkboxes = screen.getByRole('checkbox');
 
   await vi.waitFor(() => {
-    expect(checkboxes.elements()).toHaveLength(7);
+    expect(checkboxes.elements()).toHaveLength(8);
   });
 
   for (let index = 0; index < 5; index++) {
@@ -527,10 +553,10 @@ test('check all hides and shows every form type', async () => {
 test('opens the editor when an Add New Form button is clicked', async () => {
   const { screen } = await renderInputForms();
 
-  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  await screen.getByRole('button', { name: 'Service Grid Entry', exact: true }).click();
 
   await expect
-    .element(screen.getByRole('heading', { name: 'Add New Referral Entry Form' }))
+    .element(screen.getByRole('heading', { name: 'Add New Service Grid Entry Form' }))
     .toBeVisible();
 
   await expect.element(screen.getByText('Client ID: 123')).toBeVisible();
@@ -539,23 +565,23 @@ test('opens the editor when an Add New Form button is clicked', async () => {
 test('closes the editor when Cancel is clicked', async () => {
   const { screen } = await renderInputForms();
 
-  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  await screen.getByRole('button', { name: 'Service Grid Entry', exact: true }).click();
 
   await expect
-    .element(screen.getByRole('heading', { name: 'Add New Referral Entry Form' }))
+    .element(screen.getByRole('heading', { name: 'Add New Service Grid Entry Form' }))
     .toBeVisible();
 
   await screen.getByRole('button', { name: 'Cancel', exact: true }).click();
 
   await expect
-    .element(screen.getByRole('heading', { name: 'Add New Referral Entry Form' }))
+    .element(screen.getByRole('heading', { name: 'Add New Service Grid Entry Form' }))
     .not.toBeInTheDocument();
 });
 
 test('requires a form date before saving', async () => {
   const { screen } = await renderInputForms();
 
-  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  await screen.getByRole('button', { name: 'Service Grid Entry', exact: true }).click();
   await screen.getByRole('button', { name: 'Save', exact: true }).click();
 
   await expect.element(screen.getByText('Form Date is required.')).toBeVisible();
@@ -570,7 +596,7 @@ test('creates a new form and reloads the history', async () => {
     expect(inputFormService.getHistory).toHaveBeenCalledTimes(1);
   });
 
-  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  await screen.getByRole('button', { name: 'Service Grid Entry', exact: true }).click();
 
   const dateInput = getDateInput(screen.container);
 
@@ -586,11 +612,11 @@ test('creates a new form and reloads the history', async () => {
 
   await vi.waitFor(() => {
     expect(inputFormService.create).toHaveBeenCalledWith(
-      'referral',
+      'service-grid',
       123,
       expect.objectContaining({
         FormDate: '2024-06-15',
-        FormType: 'Referral Entry',
+        FormType: 'Service Grid Entry',
         Region: 'Region 5',
         InsertUser: 'SYSTEM',
       }),
@@ -599,7 +625,7 @@ test('creates a new form and reloads the history', async () => {
 
   // Editor closes and history is reloaded
   await expect
-    .element(screen.getByRole('heading', { name: 'Add New Referral Entry Form' }))
+    .element(screen.getByRole('heading', { name: 'Add New Service Grid Entry Form' }))
     .not.toBeInTheDocument();
 
   await vi.waitFor(() => {
@@ -610,7 +636,7 @@ test('creates a new form and reloads the history', async () => {
 test('omits the region from the payload when it is empty', async () => {
   const { screen } = await renderInputForms();
 
-  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  await screen.getByRole('button', { name: 'Service Grid Entry', exact: true }).click();
 
   setDateValue(getDateInput(screen.container), '2024-06-15');
 
@@ -632,7 +658,7 @@ test('shows an error when saving a new form fails', async () => {
 
   const { screen } = await renderInputForms();
 
-  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  await screen.getByRole('button', { name: 'Service Grid Entry', exact: true }).click();
 
   setDateValue(getDateInput(screen.container), '2024-06-15');
 
@@ -642,7 +668,7 @@ test('shows an error when saving a new form fails', async () => {
 
   // Editor stays open so the user can retry
   await expect
-    .element(screen.getByRole('heading', { name: 'Add New Referral Entry Form' }))
+    .element(screen.getByRole('heading', { name: 'Add New Service Grid Entry Form' }))
     .toBeVisible();
 
   expect(consoleError).toHaveBeenCalled();
@@ -650,7 +676,7 @@ test('shows an error when saving a new form fails', async () => {
 
 test('opens the editor prefilled when View/Edit is clicked', async () => {
   vi.mocked(inputFormService.getHistory).mockResolvedValue([
-    createItem({ id: 9, formName: 'referral', formType: 'Referral Packet' }),
+    createItem({ id: 9, formName: 'service-grid', formType: 'Service Grid Packet' }),
   ]);
 
   const { screen } = await renderInputForms();
@@ -658,19 +684,19 @@ test('opens the editor prefilled when View/Edit is clicked', async () => {
   await screen.getByRole('button', { name: 'View/Edit', exact: true }).click();
 
   await expect
-    .element(screen.getByRole('heading', { name: 'View / Edit Referral Entry Form' }))
+    .element(screen.getByRole('heading', { name: 'View / Edit Service Grid Entry Form' }))
     .toBeVisible();
 
   await vi.waitFor(() => {
     expect(getDateInput(screen.container).value).toBe('2024-01-15');
   });
 
-  await expect.element(screen.getByLabelText('Form Type')).toHaveValue('Referral Packet');
+  await expect.element(screen.getByLabelText('Form Type')).toHaveValue('Service Grid Packet');
 });
 
 test('updates an existing form when it is saved', async () => {
   vi.mocked(inputFormService.getHistory).mockResolvedValue([
-    createItem({ id: 9, formName: 'referral', formType: 'Referral Packet' }),
+    createItem({ id: 9, formName: 'service-grid', formType: 'Service Grid Packet' }),
   ]);
 
   const { screen } = await renderInputForms();
@@ -683,7 +709,7 @@ test('updates an existing form when it is saved', async () => {
 
   await vi.waitFor(() => {
     expect(inputFormService.update).toHaveBeenCalledWith(
-      'referral',
+      'service-grid',
       123,
       9,
       expect.objectContaining({
@@ -938,6 +964,71 @@ test('closes the NOPR form modal and reloads history when saved', async () => {
   await screen.getByRole('button', { name: 'Save nopr page', exact: true }).click();
 
   await expect.element(screen.getByTestId('nopr-form-page')).not.toBeInTheDocument();
+
+  await vi.waitFor(() => {
+    expect(inputFormService.getHistory).toHaveBeenCalledTimes(2);
+  });
+});
+
+/* =========================================================
+   REFERRAL FORM MODAL
+========================================================= */
+
+test('opens the Referral form modal for a new Referral form', async () => {
+  const { screen } = await renderInputForms();
+
+  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+
+  await expect.element(screen.getByRole('heading', { name: 'New Referral Form' })).toBeVisible();
+  await expect.element(screen.getByText('Referral page child: 123')).toBeVisible();
+  await expect.element(screen.getByText('Referral page form: undefined')).toBeVisible();
+});
+
+test('opens the Referral form modal with the form id when editing', async () => {
+  vi.mocked(inputFormService.getHistory).mockResolvedValue([
+    createItem({ id: 88, formName: 'referral', formType: 'Referral' }),
+  ]);
+
+  const { screen } = await renderInputForms();
+
+  await screen.getByRole('button', { name: 'View/Edit', exact: true }).click();
+
+  await expect.element(screen.getByRole('heading', { name: 'Edit Referral Form' })).toBeVisible();
+  await expect.element(screen.getByText('Referral page form: 88')).toBeVisible();
+});
+
+test('closes the Referral form modal from its close button', async () => {
+  const { screen } = await renderInputForms();
+
+  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  // Clicked through the DOM: a coordinate click can miss the small icon button in the scaled runner.
+  const close = screen.getByRole('button', { name: 'Close', exact: true });
+  await expect.element(close).toBeVisible();
+  (close.element() as HTMLButtonElement).click();
+
+  await expect.element(screen.getByTestId('referral-form-page')).not.toBeInTheDocument();
+});
+
+test('closes the Referral form modal when the form closes', async () => {
+  const { screen } = await renderInputForms();
+
+  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  await screen.getByRole('button', { name: 'Close referral page', exact: true }).click();
+
+  await expect.element(screen.getByTestId('referral-form-page')).not.toBeInTheDocument();
+});
+
+test('closes the Referral form modal and reloads history when saved', async () => {
+  const { screen } = await renderInputForms();
+
+  await vi.waitFor(() => {
+    expect(inputFormService.getHistory).toHaveBeenCalledTimes(1);
+  });
+
+  await screen.getByRole('button', { name: 'Referral Entry', exact: true }).click();
+  await screen.getByRole('button', { name: 'Save referral page', exact: true }).click();
+
+  await expect.element(screen.getByTestId('referral-form-page')).not.toBeInTheDocument();
 
   await vi.waitFor(() => {
     expect(inputFormService.getHistory).toHaveBeenCalledTimes(2);

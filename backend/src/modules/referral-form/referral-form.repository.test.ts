@@ -5,6 +5,7 @@ import {
   ethnicityExists,
   findByChildId,
   findEthnicities,
+  findSupervisoryUnions,
   findLatestRegion,
   findOne,
   getClient,
@@ -227,5 +228,13 @@ describe('Referral Form Repository - lookups', () => {
 
     expect(await findEthnicities()).toEqual([{ code: 1, label: 'Asian' }]);
     expect(sqlText()).toContain('SELECT ID AS code, Ethnicity AS label');
+  });
+
+  it('findSupervisoryUnions returns every union in sort order, inactive ones flagged', async () => {
+    mockQuery.mockResolvedValue({ recordset: [{ code: 9001, label: 'North', inactive: false }] });
+
+    expect(await findSupervisoryUnions()).toEqual([{ code: 9001, label: 'North', inactive: false }]);
+    expect(sqlText()).toContain('FROM dbo.slstSU');
+    expect(sqlText()).toContain('ORDER BY SortOrder, SUName');
   });
 });

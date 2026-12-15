@@ -9,6 +9,7 @@ import { COSFormPage } from '../../../cos';
 import ExitFormPage from '../../../exit-form/pages/ExitFormPage';
 import InsuranceFormPage from '../../../insurance-form/pages/InsuranceFormPage';
 import NoprFormPage from '../../../nopr-form/pages/NoprFormPage';
+import ReferralFormPage from '../../../referral-form/pages/ReferralFormPage';
 import type { RegionLookup } from '../../../../types/common';
 
 interface InputFormsProps {
@@ -232,6 +233,20 @@ export default function InputForms({ childId, regions }: InputFormsProps) {
         />
       ) : selectedForm === 'no-one-plan' ? (
         <NoprFormModal
+          childId={childId}
+          existing={editing}
+          onClose={() => {
+            setSelectedForm(null);
+            setEditing(null);
+          }}
+          onSaved={async () => {
+            setSelectedForm(null);
+            setEditing(null);
+            await loadForms();
+          }}
+        />
+      ) : selectedForm === 'referral' ? (
+        <ReferralFormModal
           childId={childId}
           existing={editing}
           onClose={() => {
@@ -665,6 +680,53 @@ function NoprFormModal({ childId, existing, onClose, onSaved }: NoprFormModalPro
 
         <div className="min-h-0 flex-1 overflow-y-auto">
           <NoprFormPage
+            childId={childId}
+            formId={existing?.id}
+            onClose={onClose}
+            onSaved={onSaved}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* =============================================================
+   REFERRAL FORM MODAL
+============================================================= */
+
+interface ReferralFormModalProps {
+  childId: number;
+  existing?: InputFormHistoryItem | null;
+  onClose: () => void;
+  onSaved: () => Promise<void>;
+}
+
+function ReferralFormModal({ childId, existing, onClose, onSaved }: ReferralFormModalProps) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4">
+      <div className="flex h-[95vh] w-full max-w-7xl flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl">
+        <div className="flex shrink-0 items-center justify-between border-b border-gray-200 bg-gray-50 px-5 py-3">
+          <div>
+            <h2 className="text-base font-semibold text-gray-800">
+              {existing ? 'Edit Referral Form' : 'New Referral Form'}
+            </h2>
+
+            <p className="mt-0.5 text-xs text-gray-500">Client ID: {childId}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-md p-1 text-gray-500 hover:bg-gray-200"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <ReferralFormPage
             childId={childId}
             formId={existing?.id}
             onClose={onClose}

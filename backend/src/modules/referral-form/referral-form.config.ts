@@ -3,6 +3,7 @@ import type { ColumnSpec } from "../../utils/sql-columns.js";
 export const REFERRAL_FORM_TABLE = "dbo.stblReferralForm";
 export const REGION_TABLE = "dbo.stblReportingRegion";
 export const ETHNICITY_TABLE = "dbo.slstEthnicity";
+export const SUPERVISORY_UNION_TABLE = "dbo.slstSU";
 
 /**
  * Legacy value stored in FormType (the column default). slstFormNames and the
@@ -108,6 +109,28 @@ export const YES_NO = [
   { code: -1, label: "Yes" },
   { code: 0, label: "No" },
 ] as const;
+
+/*
+ * Custody, Educational Surrogate and CSHN have no lookup table and no report
+ * decodes them, so these codes follow the order of the options on the legacy
+ * form and still need to be confirmed against the Access form. They are only
+ * offered as options: the API does not restrict the saved values, so a code
+ * that differs on an older form is kept.
+ */
+export const CUSTODY = [
+  { code: 1, label: "Parent" },
+  { code: 2, label: "Guardian/Foster Parent" },
+  { code: 3, label: "DCF Family Services CAPTA" },
+  { code: 4, label: "DCF Family Services NOT CAPTA" },
+] as const;
+
+export const EDUCATIONAL_SURROGATE = [
+  { code: 1, label: "Yes" },
+  { code: 2, label: "No" },
+  { code: 3, label: "Requested" },
+] as const;
+
+export const CSHN = YES_NO;
 
 /** Source(s) of Referral, in the order shown on the legacy form. */
 export const REFERRAL_SOURCES = [
