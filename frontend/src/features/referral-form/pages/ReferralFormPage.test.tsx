@@ -8,7 +8,7 @@ import { test } from '../../../../test-extend';
 import commonInfoService from '../../../services/common-info.service';
 import referralFormService from '../../../services/referral-form.service';
 import type { ReferralFormRecord } from '../../../types/referral-form';
-import { click, field, options, towns } from '../test-utils';
+import { click, field, options, towns } from '../test/test-utils';
 
 import ReferralFormPage from './ReferralFormPage';
 

@@ -2,7 +2,7 @@ import { expect } from 'vitest';
 
 import { test } from '../../../../test-extend';
 
-import { click, field, options, renderInForm } from '../test-utils';
+import { click, field, options, renderInForm } from '../test/test-utils';
 import ChildFamilyInformation from './ChildFamilyInformation';
 
 /** The labels of the radios or checkboxes inside a fieldset. */

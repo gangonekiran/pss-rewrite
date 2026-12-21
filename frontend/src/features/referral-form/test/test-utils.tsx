@@ -6,7 +6,7 @@ import {
   DEFAULT_REFERRAL_FORM_VALUES,
   type ReferralFormOptions,
   type ReferralFormValues,
-} from '../../types/referral-form';
+} from '../../../types/referral-form';
 import Harness, { type Errors } from './TestHarness';
 
 /** Matches a field's label with or without the required "*" that Field / FieldGroup add. */

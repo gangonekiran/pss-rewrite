@@ -2,7 +2,7 @@ import { expect } from 'vitest';
 
 import { test } from '../../../../test-extend';
 
-import { field, options, renderInForm, towns } from '../test-utils';
+import { field, options, renderInForm, towns } from '../test/test-utils';
 import GeneralInformation from './GeneralInformation';
 
 const regions = [

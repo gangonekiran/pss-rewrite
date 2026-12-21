@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { FormProvider, useForm, type Path, type UseFormReturn } from 'react-hook-form';
 
-import type { ReferralFormValues } from '../../types/referral-form';
+import type { ReferralFormValues } from '../../../types/referral-form';
 
 export type Errors = Partial<Record<Path<ReferralFormValues>, string>>;
 

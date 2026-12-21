@@ -2,7 +2,7 @@ import { expect } from 'vitest';
 
 import { test } from '../../../../test-extend';
 
-import { click, field, options, renderInForm } from '../test-utils';
+import { click, field, options, renderInForm } from '../test/test-utils';
 import ServiceCoordinator from './ServiceCoordinator';
 
 const OTHER = 'Other service coordinator';

@@ -1,6 +1,5 @@
 export * from './dashboard';
 export * from './client';
-export * from './referral';
 export * from './nopr';
 export * from './cos';
 export * from './exit-form';
