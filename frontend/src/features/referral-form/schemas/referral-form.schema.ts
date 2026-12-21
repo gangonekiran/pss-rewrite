@@ -43,7 +43,6 @@ export function createReferralFormSchema(dob: unknown) {
       NoInsurance: z.boolean(),
       CSHN: z.string(),
       RefSrcCISIntake: z.boolean(),
-      RefSrcSchool: z.boolean(),
       RefSrcPrimaryProv: z.boolean(),
       RefSrcDCF: z.boolean(),
       RefSrcChildCare: z.boolean(),

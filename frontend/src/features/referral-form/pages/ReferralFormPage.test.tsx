@@ -153,7 +153,7 @@ test('a Date of Referral before the date of birth shows an error', async () => {
   const { screen } = await renderPage();
 
   await screen.getByLabelText(field('Date of Referral')).fill('2024-03-01');
-  click(screen.getByRole('checkbox', { name: 'School/EEE' }));
+  click(screen.getByRole('checkbox', { name: 'DCF - Family Services' }));
   await clickButton(screen, 'Save');
 
   await expect

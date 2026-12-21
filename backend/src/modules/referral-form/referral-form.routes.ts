@@ -46,7 +46,6 @@ const router = Router();
  *         RefSrcPrimaryProv: { type: boolean }
  *         RefSrcChildCare: { type: boolean }
  *         RefSrcFamily: { type: boolean }
- *         RefSrcSchool: { type: boolean }
  *         RefSrcDCF: { type: boolean }
  *         RefSrcOther: { type: boolean, description: "At least one RefSrc* source is required" }
  *         RefSrcOtherDesc: { type: string, maxLength: 255, nullable: true, description: "Required when RefSrcOther is true" }

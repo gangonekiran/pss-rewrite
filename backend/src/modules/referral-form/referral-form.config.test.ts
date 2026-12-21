@@ -97,7 +97,7 @@ describe('Referral Form config - option lists', () => {
     const sources = REFERRAL_SOURCES.map((s) => s.column);
     const concerns = REFERRING_CONCERNS.map((s) => s.column);
 
-    expect(new Set(sources).size).toBe(7);
+    expect(new Set(sources).size).toBe(6);
     expect(new Set(concerns).size).toBe(8);
     for (const column of [...sources, ...concerns]) {
       expect(COLUMNS[column]).toEqual({ kind: 'bit' });

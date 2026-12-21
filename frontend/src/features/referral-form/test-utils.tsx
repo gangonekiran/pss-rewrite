@@ -53,7 +53,6 @@ export const options: ReferralFormOptions = {
   ],
   referralSources: [
     { column: 'RefSrcCISIntake', label: "Children's Integrated Services Intake Team" },
-    { column: 'RefSrcSchool', label: 'School/EEE' },
     { column: 'RefSrcPrimaryProv', label: 'Primary Health Care Provider' },
     { column: 'RefSrcDCF', label: 'DCF - Family Services' },
     { column: 'RefSrcChildCare', label: 'Child Care Program/EHS/HS/PCC' },

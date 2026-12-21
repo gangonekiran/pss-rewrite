@@ -19,7 +19,6 @@ test('lists the referral sources and Non Medicaid, Non EI, in order', async () =
       .map((c) => c.closest('label')?.textContent),
   ).toEqual([
     "Children's Integrated Services Intake Team",
-    'School/EEE',
     'Primary Health Care Provider',
     'DCF - Family Services',
     'Child Care Program/EHS/HS/PCC',
@@ -39,13 +38,13 @@ test('the group is required', async () => {
 test('stores the checked sources', async () => {
   const { screen, getValues } = await renderInForm(<ReferralSource options={options} />);
 
-  click(screen.getByRole('checkbox', { name: 'School/EEE' }));
+  click(screen.getByRole('checkbox', { name: 'Primary Health Care Provider' }));
   click(screen.getByRole('checkbox', { name: 'DCF - Family Services' }));
   click(screen.getByRole('checkbox', { name: 'Non Medicaid, Non EI' }));
 
   await expect.element(screen.getByRole('checkbox', { name: 'Non Medicaid, Non EI' })).toBeChecked();
   expect(getValues()).toMatchObject({
-    RefSrcSchool: true,
+    RefSrcPrimaryProv: true,
     RefSrcDCF: true,
     RefSrcFamily: false,
     NonEarlyIntervention: true,

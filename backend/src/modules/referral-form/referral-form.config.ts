@@ -58,7 +58,6 @@ export const COLUMNS = {
   RefSrcPrimaryProv: { kind: "bit" },
   RefSrcChildCare: { kind: "bit" },
   RefSrcFamily: { kind: "bit" },
-  RefSrcSchool: { kind: "bit" },
   RefSrcDCF: { kind: "bit" },
   RefSrcOther: { kind: "bit" },
   RefSrcOtherDesc: { kind: "text", max: 255 },
@@ -135,7 +134,6 @@ export const CSHN = YES_NO;
 /** Source(s) of Referral, in the order shown on the legacy form. */
 export const REFERRAL_SOURCES = [
   { column: "RefSrcCISIntake", label: "Children's Integrated Services Intake Team" },
-  { column: "RefSrcSchool", label: "School/EEE" },
   { column: "RefSrcPrimaryProv", label: "Primary Health Care Provider" },
   { column: "RefSrcDCF", label: "DCF - Family Services" },
   { column: "RefSrcChildCare", label: "Child Care Program/EHS/HS/PCC" },

@@ -40,7 +40,6 @@ export interface SupervisoryUnionOption extends CodeOption {
 
 export type ReferralSourceColumn =
   | 'RefSrcCISIntake'
-  | 'RefSrcSchool'
   | 'RefSrcPrimaryProv'
   | 'RefSrcDCF'
   | 'RefSrcChildCare'
@@ -110,7 +109,6 @@ export interface ReferralFormValues {
 
   // Referral Source
   RefSrcCISIntake: boolean;
-  RefSrcSchool: boolean;
   RefSrcPrimaryProv: boolean;
   RefSrcDCF: boolean;
   RefSrcChildCare: boolean;
@@ -155,7 +153,6 @@ export const DEFAULT_REFERRAL_FORM_VALUES: ReferralFormValues = {
   NoInsurance: false,
   CSHN: '',
   RefSrcCISIntake: false,
-  RefSrcSchool: false,
   RefSrcPrimaryProv: false,
   RefSrcDCF: false,
   RefSrcChildCare: false,
@@ -180,7 +177,6 @@ export const LANGUAGE_OTHER = '2';
 
 export const REFERRAL_SOURCE_COLUMNS: readonly ReferralSourceColumn[] = [
   'RefSrcCISIntake',
-  'RefSrcSchool',
   'RefSrcPrimaryProv',
   'RefSrcDCF',
   'RefSrcChildCare',

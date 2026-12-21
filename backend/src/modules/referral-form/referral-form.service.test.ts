@@ -358,7 +358,7 @@ describe('Referral Form Service - lookups', () => {
     expect(options.svcCordType.map((o) => o.code)).toEqual([1, 2, 3]);
     expect(options.language.map((o) => o.code)).toEqual([1, 2]);
     expect(options.yesNo.map((o) => o.code)).toEqual([-1, 0]);
-    expect(options.referralSources).toHaveLength(7);
+    expect(options.referralSources).toHaveLength(6);
     expect(options.referringConcerns).toHaveLength(8);
   });
 });
